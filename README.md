@@ -1,0 +1,95 @@
+# CI Failure Triage
+
+Groups CI test failures by cause and finds flaky tests, with fixed rules you can read in this repository. It reads
+the test reports your runner already writes (Playwright JSON, JUnit XML, Mochawesome JSON, CTRF JSON, or a `.zip`
+of them), and tells you which failures share a cause, which group is new in the latest run, and which tests passed on
+a retry or flip between runs. No AI model is involved, nothing is sent anywhere, and the same input always gives the
+same result.
+
+The same engine runs the free in-browser tool at
+[teststaff.com/tools/ci-failure-triage](https://teststaff.com/tools/ci-failure-triage).
+
+| Package | What | Status |
+|---|---|---|
+| [`@teststaff/ci-failure-triage-core`](packages/core) | The engine: a library with zero dependencies | Released |
+| `@teststaff/ci-failure-triage` | A command-line tool for local runs and any CI | Planned |
+| `teststaffhq/ci-failure-triage@v1` | A GitHub Action that comments on pull requests | Planned |
+
+## Use the engine
+
+```sh
+npm install @teststaff/ci-failure-triage-core
+```
+
+```js
+import { readFile } from "node:fs/promises";
+import { analyze, exportMarkdown } from "@teststaff/ci-failure-triage-core";
+
+const data = await readFile("playwright-report.json");
+const result = await analyze([{ name: "playwright-report.json", data }]);
+
+console.log(result.headline); // e.g. "The top 3 groups cover 100% of failed attempts"
+console.log(exportMarkdown(result)); // an issue-ready report
+```
+
+`analyze(files, options?, onProgress?)` takes any number of reports, each `{ name, lastModified?, data }` with `data` a
+`Uint8Array` or a string. Several files become several runs (shards of one Playwright run are merged), ordered by the
+time the reports carry. The result holds the runs, the tests with their attempts, the failure groups (`clusters`), the
+flaky and intermittent tests, the failures by file, and a summary. `exportMarkdown`, `exportJson` and `exportPrompt`
+(a redacted prompt with templates and counts, no test names unless you ask) turn it into text. It runs in Node 22 or
+later and in browsers, including a Web Worker.
+
+## How it decides
+
+- **Normalize.** Each failure's message is cleaned (ANSI codes, runner noise) and masked into a template: URLs,
+  emails, UUIDs, dates and times, paths, IP addresses, host names, hex ids, long quoted text and numbers become
+  placeholders such as `<n>`. Its error type,
+  category (timeout, element not found, assertion, network, code error…) and stack frames are read with fixed rules.
+- **Group.** Failures with the same error type and template are one group. Then similar templates (positional and
+  word overlap thresholds) and failures that pass through the same helper frame are merged, never across categories.
+  Groups are ranked by tests, then runs, then failed attempts.
+- **Flaky.** A test that failed and then passed on a retry in one run, or failed and passed on the same commit, is
+  flaky; one that flips between runs without a commit to compare is intermittent.
+
+Every mask, threshold, category rule and limit is exported (`MASKS`, `THRESHOLDS`, `CATEGORY_RULES`, `LIMITS`), and
+the tests in [`packages/core/test`](packages/core/test) pin the output for each fixture report in
+[`fixtures/`](fixtures) (all synthetic).
+
+## What you can check
+
+| Claim | Where |
+|---|---|
+| No network, storage or DOM API in the engine | [`no-network.test.ts`](packages/core/test/no-network.test.ts) on the source, [`dist.test.ts`](packages/core/test/dist.test.ts) on the files npm ships |
+| Zero dependencies, no install scripts | [`package.test.ts`](packages/core/test/package.test.ts), and CI installs the packed tarball into an empty project ([`pack-smoke.mjs`](scripts/pack-smoke.mjs)) |
+| The package on npm was built from this repository | npm provenance: the package page links the workflow run and commit that published it ([`release.yml`](.github/workflows/release.yml)) |
+| Deterministic results | [`golden.test.ts`](packages/core/test/golden.test.ts) |
+| A 10,000-test report in under 2 seconds | [`perf.test.ts`](packages/core/test/perf.test.ts), its own CI step |
+
+## Develop
+
+Node 22 or later and pnpm (the version in `package.json`).
+
+```sh
+pnpm install
+pnpm lint && pnpm typecheck && pnpm test
+pnpm test:perf      # the timing test, alone
+pnpm build && pnpm test:dist && pnpm check:types
+node scripts/pack-smoke.mjs
+```
+
+A fixture report must be synthetic: no real paths, names or hosts. A change that moves a group shows up as a diff
+of `packages/core/test/__golden__/`; review it, then update with `pnpm --filter @teststaff/ci-failure-triage-core test -u`.
+
+**Releases.** Bump `version` in `packages/core/package.json` and `ENGINE_VERSION` in `packages/core/src/index.ts`
+(a test keeps them equal), add a line to [`packages/core/CHANGELOG.md`](packages/core/CHANGELOG.md), then push a tag
+`core-vX.Y.Z`. The release workflow runs every check again and publishes with npm trusted publishing: no npm token is
+stored, and npm records provenance.
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## License
+
+Apache License 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). "TestStaff" is a trademark of Pixel Market LLC and
+is not licensed for use beyond describing where this work comes from.
