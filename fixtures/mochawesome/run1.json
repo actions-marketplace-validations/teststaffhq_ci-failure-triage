@@ -1,0 +1,231 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 6,
+    "passes": 2,
+    "pending": 2,
+    "failures": 2,
+    "start": "2026-11-30T10:52:25.113Z",
+    "end": "2026-11-30T10:52:25.125Z",
+    "duration": 12,
+    "testsRegistered": 6,
+    "passPercent": 50,
+    "pendingPercent": 33.33333333333333,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ed2f65a0-b168-46f0-854b-dd68239af41c",
+      "title": "",
+      "fullFile": "C:\\work\\mocha\\test\\a.spec.js",
+      "file": "\\test\\a.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c4065595-c47d-4c37-bc39-2d3da7b14dfd",
+          "title": "suite A",
+          "fullFile": "C:\\work\\mocha\\test\\a.spec.js",
+          "file": "\\test\\a.spec.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "passes",
+              "fullTitle": "suite A passes",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "assert.strictEqual(1, 1);",
+              "err": {},
+              "uuid": "8f5d5753-1ed4-4455-9f71-bcd66ade183b",
+              "parentUUID": "c4065595-c47d-4c37-bc39-2d3da7b14dfd",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "fails with deepEqual diff",
+              "fullTitle": "suite A fails with deepEqual diff",
+              "timedOut": false,
+              "duration": 3,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "assert.deepStrictEqual({ a: 1, b: [1, 2] }, { a: 2, b: [1, 3] });",
+              "err": {
+                "message": "AssertionError: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   a: 1,\n-   a: 2,\n    b: [\n      1,\n+     2\n-     3\n    ]\n  }\n",
+                "estack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   a: 1,\n-   a: 2,\n    b: [\n      1,\n+     2\n-     3\n    ]\n  }\n\n    at Context.<anonymous> (test\\a.spec.js:5:56)\n    at callFn (file:///C:/work/mocha/node_modules/mocha/lib/runnable.js:360:23)\n    at Test.run (file:///C:/work/mocha/node_modules/mocha/lib/runnable.js:348:7)\n    at Runner.runTest (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:809:10)\n    at file:///C:/work/mocha/node_modules/mocha/lib/runner.js:949:12\n    at next (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:724:14)\n    at file:///C:/work/mocha/node_modules/mocha/lib/runner.js:734:7\n    at next (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:595:14)\n    at Immediate._onImmediate (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:702:5)\n    at process.processImmediate (node:internal/timers:504:21)",
+                "diff": " {\n-   \"a\": 1\n+   \"a\": 2\n   \"b\": [\n     1\n-     2\n+     3\n   ]\n }\n"
+              },
+              "uuid": "bd74fac9-1f75-4ef4-b872-731b414f8604",
+              "parentUUID": "c4065595-c47d-4c37-bc39-2d3da7b14dfd",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "flaky: passes on retry",
+              "fullTitle": "suite A flaky: passes on retry",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.retries(2); attempts++; if (attempts < 2) throw new Error('first attempt fails');",
+              "err": {},
+              "uuid": "52f56fa0-8f5b-443b-809a-57c06a7179c5",
+              "parentUUID": "c4065595-c47d-4c37-bc39-2d3da7b14dfd",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "pending test",
+              "fullTitle": "suite A pending test",
+              "timedOut": false,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "adc4c1bc-d13d-4547-93f4-f9cb68a8c739",
+              "parentUUID": "c4065595-c47d-4c37-bc39-2d3da7b14dfd",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "skipped via this.skip",
+              "fullTitle": "suite A skipped via this.skip",
+              "timedOut": false,
+              "duration": 1,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "this.skip();",
+              "err": {},
+              "uuid": "67586a10-79e7-4040-aff2-f7f7dd29e35a",
+              "parentUUID": "c4065595-c47d-4c37-bc39-2d3da7b14dfd",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [
+            {
+              "uuid": "7fabc50d-7d1f-46c5-b271-e3d7755e71bc",
+              "title": "nested",
+              "fullFile": "C:\\work\\mocha\\test\\a.spec.js",
+              "file": "\\test\\a.spec.js",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "TypeError",
+                  "fullTitle": "suite A nested TypeError",
+                  "timedOut": false,
+                  "duration": 0,
+                  "state": "failed",
+                  "speed": null,
+                  "pass": false,
+                  "fail": true,
+                  "pending": false,
+                  "context": null,
+                  "code": "null.x;",
+                  "err": {
+                    "message": "TypeError: Cannot read properties of null (reading 'x')",
+                    "estack": "TypeError: Cannot read properties of null (reading 'x')\n    at Context.<anonymous> (test\\a.spec.js:9:71)\n    at callFn (file:///C:/work/mocha/node_modules/mocha/lib/runnable.js:360:23)\n    at Test.run (file:///C:/work/mocha/node_modules/mocha/lib/runnable.js:348:7)\n    at Runner.runTest (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:809:10)\n    at file:///C:/work/mocha/node_modules/mocha/lib/runner.js:949:12\n    at next (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:724:14)\n    at file:///C:/work/mocha/node_modules/mocha/lib/runner.js:734:7\n    at next (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:595:14)\n    at Immediate._onImmediate (file:///C:/work/mocha/node_modules/mocha/lib/runner.js:702:5)\n    at process.processImmediate (node:internal/timers:504:21)",
+                    "diff": null
+                  },
+                  "uuid": "5dd37ebd-ca5c-403c-a678-342cb5bab02f",
+                  "parentUUID": "7fabc50d-7d1f-46c5-b271-e3d7755e71bc",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [],
+              "failures": [
+                "5dd37ebd-ca5c-403c-a678-342cb5bab02f"
+              ],
+              "pending": [],
+              "skipped": [],
+              "duration": 0,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [
+            "8f5d5753-1ed4-4455-9f71-bcd66ade183b",
+            "52f56fa0-8f5b-443b-809a-57c06a7179c5"
+          ],
+          "failures": [
+            "bd74fac9-1f75-4ef4-b872-731b414f8604"
+          ],
+          "pending": [
+            "adc4c1bc-d13d-4547-93f4-f9cb68a8c739",
+            "67586a10-79e7-4040-aff2-f7f7dd29e35a"
+          ],
+          "skipped": [],
+          "duration": 4,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "run1",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "out",
+        "reportFilename": "run1",
+        "html": "false",
+        "json": "true"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

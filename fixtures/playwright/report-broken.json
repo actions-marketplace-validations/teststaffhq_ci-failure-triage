@@ -1,0 +1,122 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\work\\pw\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\work\\pw\\playwright.config.ts",
+    "rootDir": "C:/work/pw/broken",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ciRun": "synthetic-42"
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/work/pw/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ciRun": "synthetic-42"
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/work/pw/broken",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\work\\pw\\test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ciRun": "synthetic-42"
+        },
+        "name": "chromium",
+        "testDir": "C:\\work\\pw\\broken",
+        "snapshotDir": "C:\\work\\pw\\broken",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "browserName": "chromium",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "out/report-broken.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "out/junit-broken.xml"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: boom at import time",
+      "stack": "Error: boom at import time\n    at C:\\work\\pw\\broken\\c.spec.ts:2:7",
+      "location": {
+        "file": "C:\\work\\pw\\broken\\c.spec.ts",
+        "column": 7,
+        "line": 2
+      },
+      "snippet": "\u001b[90m   at \u001b[39mc.spec.ts:2\n\n \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m { test } \u001b[36mfrom\u001b[39m \u001b[32m'@playwright/test'\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 2 |\u001b[39m \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'boom at import time'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 3 |\u001b[39m test(\u001b[32m'never'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n \u001b[90m 4 |\u001b[39m"
+    },
+    {
+      "message": "Error: No tests found",
+      "stack": "Error: No tests found"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-30T10:47:33.226Z",
+    "duration": 142.73199999999997,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

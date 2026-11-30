@@ -1,0 +1,215 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 6,
+    "failed_tests": 2,
+    "failed_attempts": 6,
+    "groups": 2,
+    "top3_share_pct": 100,
+    "flaky_tests": 2,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "junit-xml"
+  },
+  "headline": "The top 2 groups cover 100% of failed attempts",
+  "flakyHeadline": "2 causes explain 100% of your flaky failures",
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r03573083a3e859",
+      "label": "surefire-reruns.xml",
+      "format": "junit-xml",
+      "order": 0,
+      "orderSource": "drop",
+      "startedAt": null,
+      "commit": "3f9c2a1d7b6e5f40a1b2c3d4e5f60718293a4b5c",
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 6,
+        "passed": 1,
+        "failed": 2,
+        "flaky": 2,
+        "skipped": 1
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": []
+    }
+  ],
+  "tests": [
+    {
+      "run": "surefire-reruns.xml",
+      "name": "com.example.shop.CartServiceTest › addsItemToCart",
+      "file": "com.example.shop.CartServiceTest",
+      "suite": "com.example.shop.CartServiceTest",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "surefire-reruns.xml",
+      "name": "com.example.shop.CartServiceTest › appliesDiscountCode",
+      "file": "com.example.shop.CartServiceTest",
+      "suite": "com.example.shop.CartServiceTest",
+      "status": "flaky",
+      "retries": 1,
+      "attempts": [
+        "failed · org.opentest4j.AssertionFailedError · assertion/assertion · expected: <<n>> but was: <<n>> · [CartServiceTest.appliesDiscountCode@CartServiceTest.java]"
+      ]
+    },
+    {
+      "run": "surefire-reruns.xml",
+      "name": "com.example.shop.CartServiceTest › checksOutWithSavedCard",
+      "file": "com.example.shop.CartServiceTest",
+      "suite": "com.example.shop.CartServiceTest",
+      "status": "failed",
+      "retries": 1,
+      "attempts": [
+        "error · java.net.ConnectException · network/network · connection refused: <host>/<ip> · [PaymentClient.charge@PaymentClient.java, CartServiceTest.checksOutWithSavedCard@CartServiceTest.java] helper=PaymentClient.charge@PaymentClient.java",
+        "error · java.net.ConnectException · network/network · connection refused: <host>/<ip> · [PaymentClient.charge@PaymentClient.java, CartServiceTest.checksOutWithSavedCard@CartServiceTest.java] helper=PaymentClient.charge@PaymentClient.java"
+      ]
+    },
+    {
+      "run": "surefire-reruns.xml",
+      "name": "com.example.shop.CartServiceTest › computesTax",
+      "file": "com.example.shop.CartServiceTest",
+      "suite": "com.example.shop.CartServiceTest",
+      "status": "failed",
+      "retries": 1,
+      "attempts": [
+        "failed · org.opentest4j.AssertionFailedError · assertion/assertion · expected: <<n>> but was: <<n>> · [CartServiceTest.computesTax@CartServiceTest.java]",
+        "failed · org.opentest4j.AssertionFailedError · assertion/assertion · expected: <<n>> but was: <<n>> · [CartServiceTest.computesTax@CartServiceTest.java]"
+      ]
+    },
+    {
+      "run": "surefire-reruns.xml",
+      "name": "com.example.shop.CartServiceTest › exportsInvoicePdf",
+      "file": "com.example.shop.CartServiceTest",
+      "suite": "com.example.shop.CartServiceTest",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "surefire-reruns.xml",
+      "name": "com.example.shop.CartServiceTest › refundsOrder",
+      "file": "com.example.shop.CartServiceTest",
+      "suite": "com.example.shop.CartServiceTest",
+      "status": "flaky",
+      "retries": 1,
+      "attempts": [
+        "error · java.net.ConnectException · network/network · connection refused: <host>/<ip> · [PaymentClient.refund@PaymentClient.java, CartServiceTest.refundsOrder@CartServiceTest.java] helper=PaymentClient.refund@PaymentClient.java"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c0d689209bf9300",
+      "rank": 1,
+      "title": "Connection refused: payments.internal.example.com/10.0.4.17:8443",
+      "template": "connection refused: <host>/<ip>",
+      "errorType": "java.net.ConnectException",
+      "category": "network/network",
+      "reason": {
+        "kinds": [
+          "generic"
+        ],
+        "text": "Generic message (fewer than 4 words once variable parts are masked), so it is grouped by file: com.example.shop.CartServiceTest."
+      },
+      "counts": {
+        "failedAttempts": 3,
+        "tests": 2,
+        "runs": 1,
+        "files": 1,
+        "share": 0.5,
+        "retryFlakeAttempts": 1
+      },
+      "firstRun": "surefire-reruns.xml",
+      "lastRun": "surefire-reruns.xml",
+      "perRun": "3/2",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "com.example.shop.CartServiceTest › checksOutWithSavedCard",
+        "com.example.shop.CartServiceTest › refundsOrder"
+      ],
+      "examples": [
+        "com.example.shop.CartServiceTest › checksOutWithSavedCard :: Connection refused: payments.internal.example.com/10.0.4.17:8443",
+        "com.example.shop.CartServiceTest › refundsOrder :: Connection refused: payments.internal.example.com/10.0.4.17:8443",
+        "com.example.shop.CartServiceTest › checksOutWithSavedCard :: Connection refused: payments.internal.example.com/10.0.4.18:8443"
+      ]
+    },
+    {
+      "id": "c1da47048c42b57",
+      "rank": 2,
+      "title": "expected: <8.25> but was: <8.00>",
+      "template": "expected: <<n>> but was: <<n>>",
+      "errorType": "org.opentest4j.AssertionFailedError",
+      "category": "assertion/assertion",
+      "reason": {
+        "kinds": [
+          "generic"
+        ],
+        "text": "Generic message (fewer than 4 words once variable parts are masked), so it is grouped by file: com.example.shop.CartServiceTest."
+      },
+      "counts": {
+        "failedAttempts": 3,
+        "tests": 2,
+        "runs": 1,
+        "files": 1,
+        "share": 0.5,
+        "retryFlakeAttempts": 1
+      },
+      "firstRun": "surefire-reruns.xml",
+      "lastRun": "surefire-reruns.xml",
+      "perRun": "3/2",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "com.example.shop.CartServiceTest › appliesDiscountCode",
+        "com.example.shop.CartServiceTest › computesTax"
+      ],
+      "examples": [
+        "com.example.shop.CartServiceTest › appliesDiscountCode :: expected: <90.00> but was: <100.00>",
+        "com.example.shop.CartServiceTest › computesTax :: expected: <8.25> but was: <8.00>"
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "name": "com.example.shop.CartServiceTest › appliesDiscountCode",
+      "labels": [
+        "retry"
+      ],
+      "hint": null,
+      "rate": 1,
+      "runs": "1 flaky / 0 failed / 1 ran",
+      "strip": "flaky",
+      "text": "passed on retry in 1 of 1 run · small sample"
+    },
+    {
+      "name": "com.example.shop.CartServiceTest › refundsOrder",
+      "labels": [
+        "retry"
+      ],
+      "hint": null,
+      "rate": 1,
+      "runs": "1 flaky / 0 failed / 1 ran",
+      "strip": "flaky",
+      "text": "passed on retry in 1 of 1 run · small sample"
+    }
+  ],
+  "byFile": [
+    {
+      "file": "com.example.shop.CartServiceTest",
+      "failedAttempts": 6,
+      "tests": 4,
+      "clusterIds": [
+        "c0d689209bf9300",
+        "c1da47048c42b57"
+      ]
+    }
+  ]
+}

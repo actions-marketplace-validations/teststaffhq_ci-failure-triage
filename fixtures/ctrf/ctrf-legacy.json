@@ -1,0 +1,36 @@
+{
+  "results": {
+    "tool": { "name": "cypress" },
+    "summary": {
+      "tests": 4,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0,
+      "pending": 1,
+      "other": 0,
+      "start": 1795896000000,
+      "stop": 1795896031000
+    },
+    "tests": [
+      { "name": "logs in", "status": "passed", "duration": 800, "suite": "login.cy.ts > Login" },
+      {
+        "name": "shows an error for a wrong password",
+        "status": "passed",
+        "duration": 900,
+        "flaky": true,
+        "retries": 2,
+        "suite": "login.cy.ts > Login",
+        "message": "AssertionError: Timed out retrying after 4000ms: expected '<div.error>' to be 'visible'"
+      },
+      {
+        "name": "locks the account",
+        "status": "failed",
+        "duration": 4100,
+        "message": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-cy=locked]`, but never found it.",
+        "trace": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-cy=locked]`, but never found it.\n    at Context.eval (webpack:///./cypress/e2e/login.cy.ts:31:8)",
+        "suite": "login.cy.ts > Login"
+      },
+      { "name": "remembers the user", "status": "pending", "duration": 0, "suite": "login.cy.ts > Login" }
+    ]
+  }
+}

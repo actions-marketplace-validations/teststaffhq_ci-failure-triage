@@ -1,0 +1,175 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 4,
+    "failed_tests": 1,
+    "failed_attempts": 2,
+    "groups": 2,
+    "top3_share_pct": 100,
+    "flaky_tests": 1,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "ctrf-json"
+  },
+  "headline": "The top 2 groups cover 100% of failed attempts",
+  "flakyHeadline": "1 cause explains 100% of your flaky failures",
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r0b485bcfb40627",
+      "label": "ctrf-legacy.json",
+      "format": "ctrf-json",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-28T20:00:00.000Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 4,
+        "passed": 1,
+        "failed": 1,
+        "flaky": 1,
+        "skipped": 1
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": []
+    }
+  ],
+  "tests": [
+    {
+      "run": "ctrf-legacy.json",
+      "name": "locks the account",
+      "file": "",
+      "suite": "login.cy.ts › Login",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · AssertionError · element-not-found/element · assertionerror: timed out retrying after <n>: expected to find element: `[data-cy=locked]`, but never found it. · [Context.eval@login.cy.ts]"
+      ]
+    },
+    {
+      "run": "ctrf-legacy.json",
+      "name": "logs in",
+      "file": "",
+      "suite": "login.cy.ts › Login",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "ctrf-legacy.json",
+      "name": "remembers the user",
+      "file": "",
+      "suite": "login.cy.ts › Login",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "ctrf-legacy.json",
+      "name": "shows an error for a wrong password",
+      "file": "",
+      "suite": "login.cy.ts › Login",
+      "status": "flaky",
+      "retries": 2,
+      "attempts": [
+        "failed · AssertionError · timeout/timeout · assertionerror: timed out retrying after <n>: expected '<div.error>' to be 'visible' · []"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c0f1da30a9773aa",
+      "rank": 1,
+      "title": "AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-cy=locked]`, but never found it.",
+      "template": "assertionerror: timed out retrying after <n>: expected to find element: `[data-cy=locked]`, but never found it.",
+      "errorType": "AssertionError",
+      "category": "element-not-found/element",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.5,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "ctrf-legacy.json",
+      "lastRun": "ctrf-legacy.json",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "locks the account"
+      ],
+      "examples": [
+        "locks the account :: AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-cy=locked]`, but never found it."
+      ]
+    },
+    {
+      "id": "c1c47f9de96a423",
+      "rank": 2,
+      "title": "AssertionError: Timed out retrying after 4000ms: expected '<div.error>' to be 'visible'",
+      "template": "assertionerror: timed out retrying after <n>: expected '<div.error>' to be 'visible'",
+      "errorType": "AssertionError",
+      "category": "timeout/timeout",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.5,
+        "retryFlakeAttempts": 1
+      },
+      "firstRun": "ctrf-legacy.json",
+      "lastRun": "ctrf-legacy.json",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "shows an error for a wrong password"
+      ],
+      "examples": [
+        "shows an error for a wrong password :: AssertionError: Timed out retrying after 4000ms: expected '<div.error>' to be 'visible'"
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "name": "shows an error for a wrong password",
+      "labels": [
+        "retry"
+      ],
+      "hint": null,
+      "rate": 1,
+      "runs": "1 flaky / 0 failed / 1 ran",
+      "strip": "flaky",
+      "text": "passed on retry in 1 of 1 run · small sample"
+    }
+  ],
+  "byFile": [
+    {
+      "file": "",
+      "failedAttempts": 2,
+      "tests": 2,
+      "clusterIds": [
+        "c0f1da30a9773aa",
+        "c1c47f9de96a423"
+      ]
+    }
+  ]
+}

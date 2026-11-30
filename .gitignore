@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.DS_Store
+# Copied from the root at pack time (packages/core/build.mjs)
+packages/*/LICENSE
+packages/*/NOTICE

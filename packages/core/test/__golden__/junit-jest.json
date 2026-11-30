@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 6,
+    "failed_tests": 3,
+    "failed_attempts": 3,
+    "groups": 2,
+    "top3_share_pct": 100,
+    "flaky_tests": 0,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "junit-xml"
+  },
+  "headline": "The top 2 groups cover 100% of failed attempts",
+  "flakyHeadline": null,
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r023c672058a929",
+      "label": "jest-junit.xml",
+      "format": "junit-xml",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-28T14:02:11.000Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 6,
+        "passed": 2,
+        "failed": 3,
+        "flaky": 0,
+        "skipped": 1
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": []
+    }
+  ],
+  "tests": [
+    {
+      "run": "jest-junit.xml",
+      "name": "api client loads the profile",
+      "file": "api client",
+      "suite": "api client",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · TypeError · network/network · typeerror: fetch failed · [fetchJson@http.ts, Object.<anonymous>@api.test.ts] helper=fetchJson@http.ts"
+      ]
+    },
+    {
+      "run": "jest-junit.xml",
+      "name": "api client parses dates",
+      "file": "api client",
+      "suite": "api client",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "jest-junit.xml",
+      "name": "api client retries on 503",
+      "file": "api client",
+      "suite": "api client",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · TypeError · network/network · typeerror: fetch failed · [fetchJson@http.ts, Object.<anonymous>@api.test.ts] helper=fetchJson@http.ts"
+      ]
+    },
+    {
+      "run": "jest-junit.xml",
+      "name": "cart adds an item",
+      "file": "cart",
+      "suite": "cart",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "jest-junit.xml",
+      "name": "cart applies a discount",
+      "file": "cart",
+      "suite": "cart",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · Error · assertion/assertion · error: expect(received).tobe(expected) // object.is equality expected: <n> received: <n> · [Object.toBe@cart.test.ts]"
+      ]
+    },
+    {
+      "run": "jest-junit.xml",
+      "name": "cart ships to Canada",
+      "file": "cart",
+      "suite": "cart",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c0c9b8b784243f5",
+      "rank": 1,
+      "title": "TypeError: fetch failed",
+      "template": "typeerror: fetch failed",
+      "errorType": "TypeError",
+      "category": "network/network",
+      "reason": {
+        "kinds": [
+          "generic"
+        ],
+        "text": "Generic message (fewer than 4 words once variable parts are masked), so it is grouped by file: api client."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 2,
+        "runs": 1,
+        "files": 1,
+        "share": 0.667,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "jest-junit.xml",
+      "lastRun": "jest-junit.xml",
+      "perRun": "2/2",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "api client loads the profile",
+        "api client retries on 503"
+      ],
+      "examples": [
+        "api client loads the profile :: TypeError: fetch failed",
+        "api client retries on 503 :: TypeError: fetch failed"
+      ]
+    },
+    {
+      "id": "c17b51a907461ba",
+      "rank": 2,
+      "title": "Error: expect(received).toBe(expected) // Object.is equality",
+      "template": "error: expect(received).tobe(expected) // object.is equality expected: <n> received: <n>",
+      "errorType": "Error",
+      "category": "assertion/assertion",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.333,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "jest-junit.xml",
+      "lastRun": "jest-junit.xml",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "cart applies a discount"
+      ],
+      "examples": [
+        "cart applies a discount :: Error: expect(received).toBe(expected) // Object.is equality"
+      ]
+    }
+  ],
+  "flaky": [],
+  "byFile": [
+    {
+      "file": "api client",
+      "failedAttempts": 2,
+      "tests": 2,
+      "clusterIds": [
+        "c0c9b8b784243f5"
+      ]
+    },
+    {
+      "file": "cart",
+      "failedAttempts": 1,
+      "tests": 1,
+      "clusterIds": [
+        "c17b51a907461ba"
+      ]
+    }
+  ]
+}

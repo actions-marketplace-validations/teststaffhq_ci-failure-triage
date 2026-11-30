@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic. Hand-written from surefire-test-report.xsd 3.0.2 (rerunFailingTestsCount=1). -->
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.2.xsd" version="3.0.2" name="com.example.shop.CartServiceTest" time="4.812" tests="6" errors="1" skipped="1" failures="1" flakes="1">
+  <properties>
+    <property name="java.version" value="21.0.5"/>
+    <property name="git.commit.id" value="3f9c2a1d7b6e5f40a1b2c3d4e5f60718293a4b5c"/>
+  </properties>
+  <testcase name="addsItemToCart" classname="com.example.shop.CartServiceTest" time="0.012"/>
+  <testcase name="appliesDiscountCode" classname="com.example.shop.CartServiceTest" time="1.204">
+    <flakyFailure message="expected: &lt;90.00&gt; but was: &lt;100.00&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: expected: <90.00> but was: <100.00>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:197)
+	at com.example.shop.CartServiceTest.appliesDiscountCode(CartServiceTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+]]></stackTrace>
+      <system-out><![CDATA[discount service warm-up]]></system-out>
+    </flakyFailure>
+  </testcase>
+  <testcase name="checksOutWithSavedCard" classname="com.example.shop.CartServiceTest" time="3.101">
+    <error message="Connection refused: payments.internal.example.com/10.0.4.17:8443" type="java.net.ConnectException"><![CDATA[java.net.ConnectException: Connection refused: payments.internal.example.com/10.0.4.17:8443
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:579)
+	at com.example.shop.payments.PaymentClient.charge(PaymentClient.java:88)
+	at com.example.shop.CartServiceTest.checksOutWithSavedCard(CartServiceTest.java:77)
+]]></error>
+    <rerunError message="Connection refused: payments.internal.example.com/10.0.4.18:8443" type="java.net.ConnectException">
+      <stackTrace><![CDATA[java.net.ConnectException: Connection refused: payments.internal.example.com/10.0.4.18:8443
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at com.example.shop.payments.PaymentClient.charge(PaymentClient.java:88)
+	at com.example.shop.CartServiceTest.checksOutWithSavedCard(CartServiceTest.java:77)
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase name="refundsOrder" classname="com.example.shop.CartServiceTest" time="0.402">
+    <flakyError message="Connection refused: payments.internal.example.com/10.0.4.17:8443" type="java.net.ConnectException">
+      <stackTrace><![CDATA[java.net.ConnectException: Connection refused: payments.internal.example.com/10.0.4.17:8443
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at com.example.shop.payments.PaymentClient.refund(PaymentClient.java:112)
+	at com.example.shop.CartServiceTest.refundsOrder(CartServiceTest.java:95)
+]]></stackTrace>
+    </flakyError>
+  </testcase>
+  <testcase name="computesTax" classname="com.example.shop.CartServiceTest" time="0.31">
+    <failure message="expected: &lt;8.25&gt; but was: &lt;8.00&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <8.25> but was: <8.00>
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:197)
+	at com.example.shop.CartServiceTest.computesTax(CartServiceTest.java:131)
+]]></failure>
+    <rerunFailure message="expected: &lt;8.25&gt; but was: &lt;8.00&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: expected: <8.25> but was: <8.00>
+	at com.example.shop.CartServiceTest.computesTax(CartServiceTest.java:131)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase name="exportsInvoicePdf" classname="com.example.shop.CartServiceTest" time="0">
+    <skipped message="needs a font server"/>
+  </testcase>
+</testsuite>

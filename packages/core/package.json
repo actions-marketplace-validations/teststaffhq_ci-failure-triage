@@ -1,0 +1,55 @@
+{
+  "name": "@teststaff/ci-failure-triage-core",
+  "version": "1.0.0",
+  "description": "Groups CI test failures by cause and finds flaky tests with fixed rules. Reads Playwright JSON, JUnit XML, Mochawesome and CTRF reports. No network, no AI, zero dependencies.",
+  "license": "Apache-2.0",
+  "author": "TestStaff (Pixel Market LLC)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./limits": {
+      "types": "./dist/limits.d.ts",
+      "default": "./dist/limits.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teststaffhq/ci-failure-triage.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/teststaffhq/ci-failure-triage#readme",
+  "bugs": "https://github.com/teststaffhq/ci-failure-triage/issues",
+  "keywords": [
+    "ci",
+    "flaky-tests",
+    "test-failures",
+    "triage",
+    "playwright",
+    "junit",
+    "mochawesome",
+    "ctrf"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:perf": "vitest run --config vitest.perf.config.ts --silent=false"
+  }
+}

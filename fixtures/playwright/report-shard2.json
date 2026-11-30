@@ -1,0 +1,379 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\work\\pw\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--shard=2/2"
+    ],
+    "configFile": "C:\\work\\pw\\playwright.config.ts",
+    "rootDir": "C:/work/pw/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ciRun": "synthetic-42",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/work/pw/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ciRun": "synthetic-42",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/work/pw/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\work\\pw\\test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ciRun": "synthetic-42",
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\work\\pw\\tests",
+        "snapshotDir": "C:\\work\\pw\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "browserName": "chromium",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "out/report-shard2.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "out/junit-shard2.xml"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": {
+      "current": 2,
+      "total": 2
+    },
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "b.spec.ts",
+      "file": "b.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "group B",
+          "file": "b.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "skipped test",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "not ready",
+                      "location": {
+                        "file": "C:\\work\\pw\\tests\\b.spec.ts",
+                        "line": 5,
+                        "column": 43
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 3,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T10:47:27.888Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "not ready",
+                          "location": {
+                            "file": "C:\\work\\pw\\tests\\b.spec.ts",
+                            "line": 5,
+                            "column": 43
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c828e4cb7db3be608cbc-8bf78419d301347c04dd",
+              "file": "b.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "statically skipped",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "C:\\work\\pw\\tests\\b.spec.ts",
+                        "line": 6,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T10:47:27.938Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "location": {
+                            "file": "C:\\work\\pw\\tests\\b.spec.ts",
+                            "line": 6,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c828e4cb7db3be608cbc-9fe9f89793060bee1670",
+              "file": "b.spec.ts",
+              "line": 6,
+              "column": 8
+            },
+            {
+              "title": "TypeError from helper",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4,
+                      "error": {
+                        "message": "TypeError: Cannot read properties of undefined (reading 'name')",
+                        "stack": "TypeError: Cannot read properties of undefined (reading 'name')\n    at parseUser (C:\\work\\pw\\tests\\helper.ts:2:22)\n    at C:\\work\\pw\\tests\\b.spec.ts:7:47",
+                        "location": {
+                          "file": "C:\\work\\pw\\tests\\helper.ts",
+                          "column": 22,
+                          "line": 2
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelper.ts:2\n\n \u001b[90m 1 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mfunction\u001b[39m parseUser(raw\u001b[33m:\u001b[39m any) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 2 |\u001b[39m   \u001b[36mreturn\u001b[39m raw\u001b[33m.\u001b[39mprofile\u001b[33m.\u001b[39mname\u001b[33m.\u001b[39mtoUpperCase()\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 3 |\u001b[39m }\n \u001b[90m 4 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\work\\pw\\tests\\helper.ts",
+                            "column": 22,
+                            "line": 2
+                          },
+                          "message": "TypeError: Cannot read properties of undefined (reading 'name')\n\n   at helper.ts:2\n\n  1 | export function parseUser(raw: any) {\n> 2 |   return raw.profile.name.toUpperCase();\n    |                      ^\n  3 | }\n  4 |\n    at parseUser (C:\\work\\pw\\tests\\helper.ts:2:22)\n    at C:\\work\\pw\\tests\\b.spec.ts:7:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T10:47:27.940Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\work\\pw\\test-results\\b-group-B-TypeError-from-helper-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\work\\pw\\tests\\helper.ts",
+                        "column": 22,
+                        "line": 2
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 7,
+                      "error": {
+                        "message": "TypeError: Cannot read properties of undefined (reading 'name')",
+                        "stack": "TypeError: Cannot read properties of undefined (reading 'name')\n    at parseUser (C:\\work\\pw\\tests\\helper.ts:2:22)\n    at C:\\work\\pw\\tests\\b.spec.ts:7:47",
+                        "location": {
+                          "file": "C:\\work\\pw\\tests\\helper.ts",
+                          "column": 22,
+                          "line": 2
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelper.ts:2\n\n \u001b[90m 1 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mfunction\u001b[39m parseUser(raw\u001b[33m:\u001b[39m any) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 2 |\u001b[39m   \u001b[36mreturn\u001b[39m raw\u001b[33m.\u001b[39mprofile\u001b[33m.\u001b[39mname\u001b[33m.\u001b[39mtoUpperCase()\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 3 |\u001b[39m }\n \u001b[90m 4 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\work\\pw\\tests\\helper.ts",
+                            "column": 22,
+                            "line": 2
+                          },
+                          "message": "TypeError: Cannot read properties of undefined (reading 'name')\n\n   at helper.ts:2\n\n  1 | export function parseUser(raw: any) {\n> 2 |   return raw.profile.name.toUpperCase();\n    |                      ^\n  3 | }\n  4 |\n    at parseUser (C:\\work\\pw\\tests\\helper.ts:2:22)\n    at C:\\work\\pw\\tests\\b.spec.ts:7:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-11-30T10:47:28.638Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\work\\pw\\test-results\\b-group-B-TypeError-from-helper-chromium-retry1\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\work\\pw\\tests\\helper.ts",
+                        "column": 22,
+                        "line": 2
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c828e4cb7db3be608cbc-e7234a03621cc9827cf6",
+              "file": "b.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "passes in B",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T10:47:29.383Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c828e4cb7db3be608cbc-162eabb581c652c2246a",
+              "file": "b.spec.ts",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T10:47:27.192Z",
+    "duration": 2288.8869999999997,
+    "expected": 1,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

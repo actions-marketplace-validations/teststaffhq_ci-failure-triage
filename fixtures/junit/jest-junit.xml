@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic. Hand-written in jest-junit's default shape (classname and name are both "{describe} {title}"). -->
+<testsuites name="jest tests" tests="6" failures="3" errors="0" time="3.214">
+  <testsuite name="cart" errors="0" failures="1" skipped="1" timestamp="2026-11-28T14:02:11" time="1.882" tests="3">
+    <testcase classname="cart adds an item" name="cart adds an item" time="0.004">
+    </testcase>
+    <testcase classname="cart applies a discount" name="cart applies a discount" time="0.011">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 90
+Received: 100
+    at Object.toBe (/home/runner/work/shop/shop/src/cart.test.ts:14:27)
+    at Promise.then.completed (/home/runner/work/shop/shop/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)</failure>
+    </testcase>
+    <testcase classname="cart ships to Canada" name="cart ships to Canada" time="0">
+      <skipped/>
+    </testcase>
+  </testsuite>
+  <testsuite name="api client" errors="0" failures="2" skipped="0" timestamp="2026-11-28T14:02:13" time="1.332" tests="3">
+    <testcase classname="api client retries on 503" name="api client retries on 503" time="0.701">
+      <failure>TypeError: fetch failed
+    at fetchJson (/home/runner/work/shop/shop/src/lib/http.ts:22:11)
+    at Object.&lt;anonymous&gt; (/home/runner/work/shop/shop/src/api.test.ts:31:5)
+    at Promise.then.completed (/home/runner/work/shop/shop/node_modules/jest-circus/build/utils.js:298:28)</failure>
+    </testcase>
+    <testcase classname="api client loads the profile" name="api client loads the profile" time="0.612">
+      <failure>TypeError: fetch failed
+    at fetchJson (/home/runner/work/shop/shop/src/lib/http.ts:22:11)
+    at Object.&lt;anonymous&gt; (/home/runner/work/shop/shop/src/api.test.ts:44:7)</failure>
+    </testcase>
+    <testcase classname="api client parses dates" name="api client parses dates" time="0.019">
+    </testcase>
+  </testsuite>
+</testsuites>

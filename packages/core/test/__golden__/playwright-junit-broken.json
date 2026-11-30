@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 0,
+    "failed_tests": 0,
+    "failed_attempts": 0,
+    "groups": 0,
+    "top3_share_pct": 0,
+    "flaky_tests": 0,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "junit-xml"
+  },
+  "headline": null,
+  "flakyHeadline": null,
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r177e07584d643a",
+      "label": "junit-broken.xml",
+      "format": "junit-xml",
+      "order": 0,
+      "orderSource": "drop",
+      "startedAt": null,
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 0,
+        "passed": 0,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": [
+        "empty-report"
+      ]
+    }
+  ],
+  "tests": [],
+  "clusters": [],
+  "flaky": [],
+  "byFile": []
+}

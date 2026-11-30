@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 4,
+    "failed_tests": 2,
+    "failed_attempts": 4,
+    "groups": 2,
+    "top3_share_pct": 100,
+    "flaky_tests": 1,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "junit-xml"
+  },
+  "headline": "The top 2 groups cover 100% of failed attempts",
+  "flakyHeadline": "1 cause explains 100% of your flaky failures",
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r156f01ba27edf5",
+      "label": "duplicate-testcases.xml",
+      "format": "junit-xml",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-29T18:00:04.000Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 4,
+        "passed": 1,
+        "failed": 2,
+        "flaky": 1,
+        "skipped": 0
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": [
+        "duplicate-tests"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "run": "duplicate-testcases.xml",
+      "name": "Checkout › \"before each\" hook for \"removes a card\"",
+      "file": "cypress/e2e/checkout.cy.ts",
+      "suite": "Checkout",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · CypressError · hook/hook · cy.request() failed on: <url> - <n> service unavailable · [Context.eval@commands.ts] helper=Context.eval@commands.ts"
+      ]
+    },
+    {
+      "run": "duplicate-testcases.xml",
+      "name": "Checkout › lists saved cards",
+      "file": "cypress/e2e/checkout.cy.ts",
+      "suite": "Checkout",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "duplicate-testcases.xml",
+      "name": "Checkout › pays with a saved card",
+      "file": "cypress/e2e/checkout.cy.ts",
+      "suite": "Checkout",
+      "status": "flaky",
+      "retries": 1,
+      "attempts": [
+        "failed · AssertionError · element-not-found/element · timed out retrying after <n>: expected to find element: `[data-cy=pay-button]`, but never found it. · [Context.eval@checkout.cy.ts]"
+      ]
+    },
+    {
+      "run": "duplicate-testcases.xml",
+      "name": "Checkout › shows the receipt",
+      "file": "cypress/e2e/checkout.cy.ts",
+      "suite": "Checkout",
+      "status": "failed",
+      "retries": 1,
+      "attempts": [
+        "failed · AssertionError · element-not-found/element · timed out retrying after <n>: expected to find element: `[data-cy=receipt]`, but never found it. · [Context.eval@checkout.cy.ts]",
+        "failed · AssertionError · element-not-found/element · timed out retrying after <n>: expected to find element: `[data-cy=receipt]`, but never found it. · [Context.eval@checkout.cy.ts]"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c1cbb371d525ee1",
+      "rank": 1,
+      "title": "Timed out retrying after 4000ms: Expected to find element: `[data-cy=receipt]`, but never found it.",
+      "template": "timed out retrying after <n>: expected to find element: <*> but never found it.",
+      "errorType": "AssertionError",
+      "category": "element-not-found/element",
+      "reason": {
+        "kinds": [
+          "positional"
+        ],
+        "text": "Messages of the same length match in at least 93% of word positions; positions that differ show as <*>."
+      },
+      "counts": {
+        "failedAttempts": 3,
+        "tests": 2,
+        "runs": 1,
+        "files": 1,
+        "share": 0.75,
+        "retryFlakeAttempts": 1
+      },
+      "firstRun": "duplicate-testcases.xml",
+      "lastRun": "duplicate-testcases.xml",
+      "perRun": "3/2",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "Checkout › pays with a saved card",
+        "Checkout › shows the receipt"
+      ],
+      "examples": [
+        "Checkout › pays with a saved card :: Timed out retrying after 4000ms: Expected to find element: `[data-cy=pay-button]`, but never found it.",
+        "Checkout › shows the receipt :: Timed out retrying after 4000ms: Expected to find element: `[data-cy=receipt]`, but never found it."
+      ]
+    },
+    {
+      "id": "c0919a3464a76a4",
+      "rank": 2,
+      "title": "cy.request() failed on: https://api.example.com/v1/cards - 503 Service Unavailable",
+      "template": "cy.request() failed on: <url> - <n> service unavailable",
+      "errorType": "CypressError",
+      "category": "hook/hook",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.25,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "duplicate-testcases.xml",
+      "lastRun": "duplicate-testcases.xml",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "Checkout › \"before each\" hook for \"removes a card\""
+      ],
+      "examples": [
+        "Checkout › \"before each\" hook for \"removes a card\" :: cy.request() failed on: https://api.example.com/v1/cards - 503 Service Unavailable"
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "name": "Checkout › pays with a saved card",
+      "labels": [
+        "retry"
+      ],
+      "hint": null,
+      "rate": 1,
+      "runs": "1 flaky / 0 failed / 1 ran",
+      "strip": "flaky",
+      "text": "passed on retry in 1 of 1 run · small sample"
+    }
+  ],
+  "byFile": [
+    {
+      "file": "cypress/e2e/checkout.cy.ts",
+      "failedAttempts": 4,
+      "tests": 3,
+      "clusterIds": [
+        "c1cbb371d525ee1",
+        "c0919a3464a76a4"
+      ]
+    }
+  ]
+}

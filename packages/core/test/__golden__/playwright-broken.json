@@ -1,0 +1,60 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 0,
+    "failed_tests": 0,
+    "failed_attempts": 0,
+    "groups": 0,
+    "top3_share_pct": 0,
+    "flaky_tests": 0,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "playwright-json"
+  },
+  "headline": null,
+  "flakyHeadline": null,
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r0cb42f704d7f9c",
+      "label": "report-broken.json",
+      "format": "playwright-json",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-30T10:47:33.226Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 0,
+        "passed": 0,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "didNotStart": true,
+      "runErrors": [
+        {
+          "firstLine": "Error: boom at import time",
+          "template": "error: boom at import time",
+          "category": "other",
+          "file": "c.spec.ts"
+        },
+        {
+          "firstLine": "Error: No tests found",
+          "template": "error: no tests found",
+          "category": "other",
+          "file": null
+        }
+      ],
+      "notices": [
+        "did-not-start"
+      ]
+    }
+  ],
+  "tests": [],
+  "clusters": [],
+  "flaky": [],
+  "byFile": []
+}

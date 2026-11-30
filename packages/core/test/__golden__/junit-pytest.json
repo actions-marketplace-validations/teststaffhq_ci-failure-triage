@@ -1,0 +1,280 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 7,
+    "failed_tests": 5,
+    "failed_attempts": 5,
+    "groups": 4,
+    "top3_share_pct": 80,
+    "flaky_tests": 0,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "junit-xml"
+  },
+  "headline": "The top 3 groups cover 80% of failed attempts",
+  "flakyHeadline": null,
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r080484fda2ee2a",
+      "label": "pytest.xml",
+      "format": "junit-xml",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-29T09:15:02.123Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 7,
+        "passed": 1,
+        "failed": 5,
+        "flaky": 0,
+        "skipped": 1
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": []
+    }
+  ],
+  "tests": [
+    {
+      "run": "pytest.xml",
+      "name": "tests.test_api › test_health",
+      "file": "tests.test_api",
+      "suite": "pytest",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "pytest.xml",
+      "name": "tests.test_api › test_orders",
+      "file": "tests.test_api",
+      "suite": "pytest",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "error · requests.exceptions.ConnectionError · hook/hook · failed on setup: requests.exceptions.connectionerror: httpsconnectionpool(host='<host>', port=<n>): max retries exceeded with url: /v1/session (caused by nameresolutionerror(<str>)) · [connect@api.py, <anonymous>@conftest.py] helper=connect@api.py"
+      ]
+    },
+    {
+      "run": "pytest.xml",
+      "name": "tests.test_api › test_profile",
+      "file": "tests.test_api",
+      "suite": "pytest",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "error · requests.exceptions.ConnectionError · hook/hook · failed on setup: requests.exceptions.connectionerror: httpsconnectionpool(host='<host>', port=<n>): max retries exceeded with url: /v1/session (caused by nameresolutionerror(<str>)) · [connect@api.py, <anonymous>@conftest.py] helper=connect@api.py"
+      ]
+    },
+    {
+      "run": "pytest.xml",
+      "name": "tests.test_cart › test_discount",
+      "file": "tests.test_cart",
+      "suite": "pytest",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · AssertionError · assertion/assertion · assertionerror: assert <n> == <n> + where <n> = apply_discount(<n>, 'spring5') · [<anonymous>@test_cart.py]"
+      ]
+    },
+    {
+      "run": "pytest.xml",
+      "name": "tests.test_cart › test_total",
+      "file": "tests.test_cart",
+      "suite": "pytest",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · AssertionError · assertion/assertion · assert <n> == <n> + where <n> = total([<n>, <n>]) · [<anonymous>@test_cart.py]"
+      ]
+    },
+    {
+      "run": "pytest.xml",
+      "name": "tests.test_export › test_pdf",
+      "file": "tests.test_export",
+      "suite": "pytest",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "pytest.xml",
+      "name": "tests.test_search › test_suggest",
+      "file": "tests.test_search",
+      "suite": "pytest",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · KeyError · code-error/code · keyerror: 'suggestions' · [<anonymous>@test_search.py]"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c01b9a3229f47d8",
+      "rank": 1,
+      "title": "failed on setup: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.staging.example.internal', port=443): Max retries exceeded with url: /v1/session (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f3a2c1b9d90>: Failed to resolve 'api.staging.example.internal'\"))",
+      "template": "failed on setup: requests.exceptions.connectionerror: httpsconnectionpool(host='<host>', port=<n>): max retries exceeded with url: /v1/session (caused by nameresolutionerror(<str>))",
+      "errorType": "requests.exceptions.ConnectionError",
+      "category": "hook/hook",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 2,
+        "runs": 1,
+        "files": 1,
+        "share": 0.4,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "pytest.xml",
+      "lastRun": "pytest.xml",
+      "perRun": "2/2",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "tests.test_api › test_orders",
+        "tests.test_api › test_profile"
+      ],
+      "examples": [
+        "tests.test_api › test_orders :: failed on setup: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.staging.example.internal', port=443): Max retries exceeded with url: /v1/session (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f3a2c1c4e20>: Failed to resolve 'api.staging.example.internal'\"))",
+        "tests.test_api › test_profile :: failed on setup: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.staging.example.internal', port=443): Max retries exceeded with url: /v1/session (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7f3a2c1b9d90>: Failed to resolve 'api.staging.example.internal'\"))"
+      ]
+    },
+    {
+      "id": "c05431503bb57b3",
+      "rank": 2,
+      "title": "KeyError: 'suggestions'",
+      "template": "keyerror: 'suggestions'",
+      "errorType": "KeyError",
+      "category": "code-error/code",
+      "reason": {
+        "kinds": [
+          "generic"
+        ],
+        "text": "Generic message (fewer than 4 words once variable parts are masked), so it is grouped by file: tests.test_search."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.2,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "pytest.xml",
+      "lastRun": "pytest.xml",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "tests.test_search › test_suggest"
+      ],
+      "examples": [
+        "tests.test_search › test_suggest :: KeyError: 'suggestions'"
+      ]
+    },
+    {
+      "id": "c0f3a73b4b6e30e",
+      "rank": 3,
+      "title": "assert 2 == 3",
+      "template": "assert <n> == <n> + where <n> = total([<n>, <n>])",
+      "errorType": "AssertionError",
+      "category": "assertion/assertion",
+      "reason": {
+        "kinds": [
+          "generic"
+        ],
+        "text": "Generic message (fewer than 4 words once variable parts are masked), so it is grouped by file: tests.test_cart."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.2,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "pytest.xml",
+      "lastRun": "pytest.xml",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "tests.test_cart › test_total"
+      ],
+      "examples": [
+        "tests.test_cart › test_total :: assert 2 == 3"
+      ]
+    },
+    {
+      "id": "c19e207ec5f56cb",
+      "rank": 4,
+      "title": "AssertionError: assert 95 == 90",
+      "template": "assertionerror: assert <n> == <n> + where <n> = apply_discount(<n>, 'spring5')",
+      "errorType": "AssertionError",
+      "category": "assertion/assertion",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.2,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "pytest.xml",
+      "lastRun": "pytest.xml",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "tests.test_cart › test_discount"
+      ],
+      "examples": [
+        "tests.test_cart › test_discount :: AssertionError: assert 95 == 90"
+      ]
+    }
+  ],
+  "flaky": [],
+  "byFile": [
+    {
+      "file": "tests.test_api",
+      "failedAttempts": 2,
+      "tests": 2,
+      "clusterIds": [
+        "c01b9a3229f47d8"
+      ]
+    },
+    {
+      "file": "tests.test_cart",
+      "failedAttempts": 2,
+      "tests": 2,
+      "clusterIds": [
+        "c0f3a73b4b6e30e",
+        "c19e207ec5f56cb"
+      ]
+    },
+    {
+      "file": "tests.test_search",
+      "failedAttempts": 1,
+      "tests": 1,
+      "clusterIds": [
+        "c05431503bb57b3"
+      ]
+    }
+  ]
+}

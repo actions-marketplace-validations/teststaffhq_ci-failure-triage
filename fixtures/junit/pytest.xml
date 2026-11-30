@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><!-- Synthetic. Hand-written in pytest's junit_family=xunit2 shape. --><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="2" skipped="1" tests="7" time="2.481" timestamp="2026-11-29T09:15:02.123456+00:00" hostname="ci-runner-7"><testcase classname="tests.test_cart" name="test_total" time="0.002"><failure message="assert 2 == 3&#10; +  where 2 = total([1, 1])">def test_total():
+&gt;       assert total([1, 1]) == 3
+E       assert 2 == 3
+E        +  where 2 = total([1, 1])
+
+tests/test_cart.py:12: AssertionError</failure></testcase><testcase classname="tests.test_cart" name="test_discount" time="0.003"><failure message="assert 95 == 90&#10; +  where 95 = apply_discount(100, 'SPRING5')">def test_discount():
+&gt;       assert apply_discount(100, "SPRING5") == 90
+E       AssertionError: assert 95 == 90
+E        +  where 95 = apply_discount(100, 'SPRING5')
+
+tests/test_cart.py:20: AssertionError</failure></testcase><testcase classname="tests.test_api" name="test_profile" time="1.204"><error message="failed on setup with &quot;requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.staging.example.internal', port=443): Max retries exceeded with url: /v1/session (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7f3a2c1b9d90&gt;: Failed to resolve 'api.staging.example.internal'&quot;))&quot;">@pytest.fixture
+    def client():
+&gt;       return ApiClient.connect()
+
+tests/conftest.py:14:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/shop/api.py:41: in connect
+    return cls(requests.get(f"{BASE}/v1/session", timeout=5))
+E   requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.staging.example.internal', port=443): Max retries exceeded with url: /v1/session (Caused by NameResolutionError("&lt;urllib3.connection.HTTPSConnection object at 0x7f3a2c1b9d90&gt;: Failed to resolve 'api.staging.example.internal'"))
+
+src/shop/api.py:41: ConnectionError</error></testcase><testcase classname="tests.test_api" name="test_orders" time="1.187"><error message="failed on setup with &quot;requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.staging.example.internal', port=443): Max retries exceeded with url: /v1/session (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7f3a2c1c4e20&gt;: Failed to resolve 'api.staging.example.internal'&quot;))&quot;">@pytest.fixture
+    def client():
+&gt;       return ApiClient.connect()
+
+tests/conftest.py:14:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/shop/api.py:41: in connect
+    return cls(requests.get(f"{BASE}/v1/session", timeout=5))
+E   requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.staging.example.internal', port=443): Max retries exceeded with url: /v1/session (Caused by NameResolutionError("&lt;urllib3.connection.HTTPSConnection object at 0x7f3a2c1c4e20&gt;: Failed to resolve 'api.staging.example.internal'"))
+
+src/shop/api.py:41: ConnectionError</error></testcase><testcase classname="tests.test_api" name="test_health" time="0.010" /><testcase classname="tests.test_search" name="test_suggest" time="0.044"><failure message="KeyError: 'suggestions'">def test_suggest():
+        resp = search("cha")
+&gt;       assert resp["suggestions"][0] == "chair"
+E       KeyError: 'suggestions'
+
+tests/test_search.py:9: KeyError</failure></testcase><testcase classname="tests.test_export" name="test_pdf" time="0.000"><skipped type="pytest.skip" message="needs fonts">tests/test_export.py:8: needs fonts</skipped></testcase></testsuite></testsuites>

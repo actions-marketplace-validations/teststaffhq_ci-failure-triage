@@ -1,0 +1,65 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="2" errors="1" time="2.288887">
+<testsuite name="b.spec.ts" timestamp="2026-11-30T10:47:27.251Z" hostname="chromium" tests="4" failures="0" skipped="2" time="0.029" errors="1">
+<testcase name="group B › skipped test" classname="b.spec.ts">
+<properties>
+<property name="skip" value="not ready">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="group B › statically skipped" classname="b.spec.ts">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="group B › TypeError from helper" classname="b.spec.ts" time="0.011">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\b-group-B-TypeError-from-helper-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\b-group-B-TypeError-from-helper-chromium-retry1\error-context.md]]
+]]>
+</system-out>
+<error message="Cannot read properties of undefined (reading &apos;name&apos;)" type="TypeError">
+<![CDATA[  [chromium] › b.spec.ts:7:3 › group B › TypeError from helper ─────────────────────────────────────
+
+    TypeError: Cannot read properties of undefined (reading 'name')
+
+       at helper.ts:2
+
+      1 | export function parseUser(raw: any) {
+    > 2 |   return raw.profile.name.toUpperCase();
+        |                      ^
+      3 | }
+      4 |
+        at parseUser (C:\work\pw\tests\helper.ts:2:22)
+        at C:\work\pw\tests\b.spec.ts:7:47
+
+    Error Context: ..\test-results\b-group-B-TypeError-from-helper-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TypeError: Cannot read properties of undefined (reading 'name')
+
+       at helper.ts:2
+
+      1 | export function parseUser(raw: any) {
+    > 2 |   return raw.profile.name.toUpperCase();
+        |                      ^
+      3 | }
+      4 |
+        at parseUser (C:\work\pw\tests\helper.ts:2:22)
+        at C:\work\pw\tests\b.spec.ts:7:47
+
+    Error Context: ..\test-results\b-group-B-TypeError-from-helper-chromium-retry1\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="group B › passes in B" classname="b.spec.ts" time="0.015">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "runs": 1,
+    "tests": 6,
+    "failed_tests": 1,
+    "failed_attempts": 3,
+    "groups": 2,
+    "top3_share_pct": 100,
+    "flaky_tests": 1,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "ctrf-json"
+  },
+  "headline": "The top 2 groups cover 100% of failed attempts",
+  "flakyHeadline": "1 cause explains 100% of your flaky failures",
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r18b28ed34b1c1d",
+      "label": "ctrf-v0.3.json",
+      "format": "ctrf-json",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-29T20:13:20.000Z",
+      "commit": "9b1f0c2e4d6a8b0c1d2e3f405162738495a6b7c8",
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 6,
+        "passed": 1,
+        "failed": 1,
+        "flaky": 1,
+        "skipped": 3
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": []
+    }
+  ],
+  "tests": [
+    {
+      "run": "ctrf-v0.3.json",
+      "name": "user can reset password",
+      "file": "tests/auth.spec.ts",
+      "suite": "auth.spec.ts › sign in",
+      "status": "flaky",
+      "retries": 1,
+      "attempts": [
+        "failed · Error · timeout/timeout · test timeout of <n> exceeded. · [<anonymous>@auth.spec.ts]"
+      ]
+    },
+    {
+      "run": "ctrf-v0.3.json",
+      "name": "user can sign in",
+      "file": "tests/auth.spec.ts",
+      "suite": "auth.spec.ts › sign in",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "ctrf-v0.3.json",
+      "name": "checkout applies coupon",
+      "file": "tests/checkout.spec.ts",
+      "suite": "checkout.spec.ts › checkout",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "ctrf-v0.3.json",
+      "name": "checkout shows total",
+      "file": "tests/checkout.spec.ts",
+      "suite": "checkout.spec.ts › checkout",
+      "status": "failed",
+      "retries": 1,
+      "attempts": [
+        "failed · Error · assertion/assertion · error: expect(locator).tohavetext(expected) failed locator: getbytestid('order-total') expected: \"$<n>\" received: <str> timeout: <n> · [<anonymous>@checkout.spec.ts]",
+        "failed · Error · assertion/assertion · error: expect(locator).tohavetext(expected) failed locator: getbytestid('order-total') expected: \"$<n>\" received: <str> timeout: <n> · [<anonymous>@checkout.spec.ts]"
+      ]
+    },
+    {
+      "run": "ctrf-v0.3.json",
+      "name": "search finds a product",
+      "file": "tests/search.spec.ts",
+      "suite": "search.spec.ts",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "ctrf-v0.3.json",
+      "name": "search suggests products",
+      "file": "tests/search.spec.ts",
+      "suite": "search.spec.ts",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c1637caf0a8284d",
+      "rank": 1,
+      "title": "Error: expect(locator).toHaveText(expected) failed",
+      "template": "error: expect(locator).tohavetext(expected) failed locator: getbytestid('order-total') expected: \"$<n>\" received: <str> timeout: <n>",
+      "errorType": "Error",
+      "category": "assertion/assertion",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.667,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "ctrf-v0.3.json",
+      "lastRun": "ctrf-v0.3.json",
+      "perRun": "2/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "checkout shows total"
+      ],
+      "examples": [
+        "checkout shows total :: Error: expect(locator).toHaveText(expected) failed"
+      ]
+    },
+    {
+      "id": "c04ec5b0137da50",
+      "rank": 2,
+      "title": "Test timeout of 30000ms exceeded.",
+      "template": "test timeout of <n> exceeded.",
+      "errorType": "Error",
+      "category": "timeout/timeout",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 1,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.333,
+        "retryFlakeAttempts": 1
+      },
+      "firstRun": "ctrf-v0.3.json",
+      "lastRun": "ctrf-v0.3.json",
+      "perRun": "1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "user can reset password"
+      ],
+      "examples": [
+        "user can reset password :: Test timeout of 30000ms exceeded."
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "name": "user can reset password",
+      "labels": [
+        "retry"
+      ],
+      "hint": null,
+      "rate": 1,
+      "runs": "1 flaky / 0 failed / 1 ran",
+      "strip": "flaky",
+      "text": "passed on retry in 1 of 1 run · small sample"
+    }
+  ],
+  "byFile": [
+    {
+      "file": "tests/checkout.spec.ts",
+      "failedAttempts": 2,
+      "tests": 1,
+      "clusterIds": [
+        "c1637caf0a8284d"
+      ]
+    },
+    {
+      "file": "tests/auth.spec.ts",
+      "failedAttempts": 1,
+      "tests": 1,
+      "clusterIds": [
+        "c04ec5b0137da50"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "summary": {
+    "runs": 2,
+    "tests": 8,
+    "failed_tests": 3,
+    "failed_attempts": 6,
+    "groups": 3,
+    "top3_share_pct": 100,
+    "flaky_tests": 0,
+    "intermittent_tests": 0,
+    "new_failures": 1,
+    "format": "junit-xml"
+  },
+  "headline": "The top 3 groups cover 100% of failed attempts",
+  "flakyHeadline": null,
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r058d4188e37a2e",
+      "label": "junit-shard1.xml",
+      "format": "junit-xml",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-30T10:47:16.485Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 4,
+        "passed": 2,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": [
+        "playwright-junit-flakes-hidden"
+      ]
+    },
+    {
+      "id": "r0475df611e126c",
+      "label": "junit-shard2.xml",
+      "format": "junit-xml",
+      "order": 1,
+      "orderSource": "report",
+      "startedAt": "2026-11-30T10:47:27.251Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 4,
+        "passed": 1,
+        "failed": 1,
+        "flaky": 0,
+        "skipped": 2
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": [
+        "playwright-junit-flakes-hidden"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "run": "junit-shard1.xml",
+      "name": "[chromium] always passes",
+      "file": "a.spec.ts",
+      "suite": "",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "junit-shard1.xml",
+      "name": "[chromium] fails with locator timeout",
+      "file": "a.spec.ts",
+      "suite": "",
+      "status": "failed",
+      "retries": 1,
+      "attempts": [
+        "failed · Error · element-not-found/element · error: expect(locator).tobevisible() failed locator: locator('#missing') expected: visible timeout: <n> error: element(s) not found · [<anonymous>@a.spec.ts]",
+        "failed · Error · element-not-found/element · error: expect(locator).tobevisible() failed locator: locator('#missing') expected: visible timeout: <n> error: element(s) not found · [<anonymous>@a.spec.ts]"
+      ]
+    },
+    {
+      "run": "junit-shard1.xml",
+      "name": "[chromium] fails with toBe mismatch",
+      "file": "a.spec.ts",
+      "suite": "",
+      "status": "failed",
+      "retries": 1,
+      "attempts": [
+        "failed · Error · assertion/assertion · error: expect(received).tobe(expected) // object.is equality expected: <n> received: <n> · [<anonymous>@a.spec.ts]",
+        "failed · Error · assertion/assertion · error: expect(received).tobe(expected) // object.is equality expected: <n> received: <n> · [<anonymous>@a.spec.ts]"
+      ]
+    },
+    {
+      "run": "junit-shard1.xml",
+      "name": "[chromium] flaky: fails first attempt then passes",
+      "file": "a.spec.ts",
+      "suite": "",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "junit-shard2.xml",
+      "name": "[chromium] group B › TypeError from helper",
+      "file": "b.spec.ts",
+      "suite": "",
+      "status": "failed",
+      "retries": 1,
+      "attempts": [
+        "error · TypeError · code-error/code · typeerror: cannot read properties of undefined (reading 'name') · [parseUser@helper.ts, <anonymous>@b.spec.ts] helper=parseUser@helper.ts",
+        "error · TypeError · code-error/code · typeerror: cannot read properties of undefined (reading 'name') · [parseUser@helper.ts, <anonymous>@b.spec.ts] helper=parseUser@helper.ts"
+      ]
+    },
+    {
+      "run": "junit-shard2.xml",
+      "name": "[chromium] group B › passes in B",
+      "file": "b.spec.ts",
+      "suite": "",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "junit-shard2.xml",
+      "name": "[chromium] group B › skipped test",
+      "file": "b.spec.ts",
+      "suite": "",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "junit-shard2.xml",
+      "name": "[chromium] group B › statically skipped",
+      "file": "b.spec.ts",
+      "suite": "",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c0ebdacfd686382",
+      "rank": 1,
+      "title": "TypeError: Cannot read properties of undefined (reading 'name')",
+      "template": "typeerror: cannot read properties of undefined (reading 'name')",
+      "errorType": "TypeError",
+      "category": "code-error/code",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.333,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "junit-shard2.xml",
+      "lastRun": "junit-shard2.xml",
+      "perRun": "0/0 2/1",
+      "newInLatest": true,
+      "notInLatest": false,
+      "tests": [
+        "[chromium] group B › TypeError from helper"
+      ],
+      "examples": [
+        "[chromium] group B › TypeError from helper :: TypeError: Cannot read properties of undefined (reading 'name')"
+      ]
+    },
+    {
+      "id": "c1429e19e4d9abb",
+      "rank": 2,
+      "title": "Error: expect(locator).toBeVisible() failed",
+      "template": "error: expect(locator).tobevisible() failed locator: locator('#missing') expected: visible timeout: <n> error: element(s) not found",
+      "errorType": "Error",
+      "category": "element-not-found/element",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.333,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "junit-shard1.xml",
+      "lastRun": "junit-shard1.xml",
+      "perRun": "2/1 0/0",
+      "newInLatest": false,
+      "notInLatest": true,
+      "tests": [
+        "[chromium] fails with locator timeout"
+      ],
+      "examples": [
+        "[chromium] fails with locator timeout :: Error: expect(locator).toBeVisible() failed"
+      ]
+    },
+    {
+      "id": "c17b51a907461ba",
+      "rank": 3,
+      "title": "Error: expect(received).toBe(expected) // Object.is equality",
+      "template": "error: expect(received).tobe(expected) // object.is equality expected: <n> received: <n>",
+      "errorType": "Error",
+      "category": "assertion/assertion",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 1,
+        "runs": 1,
+        "files": 1,
+        "share": 0.333,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "junit-shard1.xml",
+      "lastRun": "junit-shard1.xml",
+      "perRun": "2/1 0/0",
+      "newInLatest": false,
+      "notInLatest": true,
+      "tests": [
+        "[chromium] fails with toBe mismatch"
+      ],
+      "examples": [
+        "[chromium] fails with toBe mismatch :: Error: expect(received).toBe(expected) // Object.is equality"
+      ]
+    }
+  ],
+  "flaky": [],
+  "byFile": [
+    {
+      "file": "a.spec.ts",
+      "failedAttempts": 4,
+      "tests": 2,
+      "clusterIds": [
+        "c1429e19e4d9abb",
+        "c17b51a907461ba"
+      ]
+    },
+    {
+      "file": "b.spec.ts",
+      "failedAttempts": 2,
+      "tests": 1,
+      "clusterIds": [
+        "c0ebdacfd686382"
+      ]
+    }
+  ]
+}

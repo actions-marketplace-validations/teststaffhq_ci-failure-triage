@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic. A runner that writes one testcase per attempt (same classname and name): failed then passed = flaky. -->
+<testsuites name="Cypress run" time="21.400" tests="7" failures="3">
+  <testsuite name="Checkout" timestamp="2026-11-29T18:00:04" tests="7" file="cypress/e2e/checkout.cy.ts" time="21.400" failures="3">
+    <testcase name="pays with a saved card" classname="Checkout" file="cypress/e2e/checkout.cy.ts" time="6.100">
+      <failure message="Timed out retrying after 4000ms: Expected to find element: `[data-cy=pay-button]`, but never found it." type="AssertionError"><![CDATA[AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-cy=pay-button]`, but never found it.
+    at Context.eval (webpack:///./cypress/e2e/checkout.cy.ts:18:10)]]></failure>
+    </testcase>
+    <testcase name="pays with a saved card" classname="Checkout" file="cypress/e2e/checkout.cy.ts" time="5.200"/>
+    <testcase name="shows the receipt" classname="Checkout" file="cypress/e2e/checkout.cy.ts" time="4.300">
+      <failure message="Timed out retrying after 4000ms: Expected to find element: `[data-cy=receipt]`, but never found it." type="AssertionError"><![CDATA[AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-cy=receipt]`, but never found it.
+    at Context.eval (webpack:///./cypress/e2e/checkout.cy.ts:27:10)]]></failure>
+    </testcase>
+    <testcase name="shows the receipt" classname="Checkout" file="cypress/e2e/checkout.cy.ts" time="4.300">
+      <failure message="Timed out retrying after 4000ms: Expected to find element: `[data-cy=receipt]`, but never found it." type="AssertionError"><![CDATA[AssertionError: Timed out retrying after 4000ms: Expected to find element: `[data-cy=receipt]`, but never found it.
+    at Context.eval (webpack:///./cypress/e2e/checkout.cy.ts:27:10)]]></failure>
+    </testcase>
+    <testcase name="lists saved cards" classname="Checkout" file="cypress/e2e/checkout.cy.ts" time="1.000"/>
+    <testcase name="&quot;before each&quot; hook for &quot;removes a card&quot;" classname="Checkout" file="cypress/e2e/checkout.cy.ts" time="0.500">
+      <failure message="cy.request() failed on: https://api.example.com/v1/cards - 503 Service Unavailable" type="CypressError"><![CDATA[CypressError: cy.request() failed on: https://api.example.com/v1/cards - 503 Service Unavailable
+    at Context.eval (webpack:///./cypress/support/commands.ts:12:6)]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

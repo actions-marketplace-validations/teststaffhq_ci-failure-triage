@@ -1,0 +1,264 @@
+{
+  "summary": {
+    "runs": 2,
+    "tests": 6,
+    "failed_tests": 2,
+    "failed_attempts": 4,
+    "groups": 2,
+    "top3_share_pct": 100,
+    "flaky_tests": 0,
+    "intermittent_tests": 0,
+    "new_failures": 0,
+    "format": "mochawesome-json"
+  },
+  "headline": "The top 2 groups cover 100% of failed attempts",
+  "flakyHeadline": null,
+  "tierBSkipped": false,
+  "issues": [],
+  "runs": [
+    {
+      "id": "r12b61a6e1de33f",
+      "label": "run1.json",
+      "format": "mochawesome-json",
+      "order": 0,
+      "orderSource": "report",
+      "startedAt": "2026-11-30T10:52:25.113Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 6,
+        "passed": 2,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 2
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": [
+        "mochawesome-final-attempt-only"
+      ]
+    },
+    {
+      "id": "r0de7c7967f447e",
+      "label": "run2.json",
+      "format": "mochawesome-json",
+      "order": 1,
+      "orderSource": "report",
+      "startedAt": "2026-11-30T10:52:28.420Z",
+      "commit": null,
+      "shard": null,
+      "shards": null,
+      "counts": {
+        "tests": 6,
+        "passed": 2,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 2
+      },
+      "didNotStart": false,
+      "runErrors": [],
+      "notices": [
+        "mochawesome-final-attempt-only"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "run": "run1.json",
+      "name": "suite A › fails with deepEqual diff",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · AssertionError · assertion/assertion · assertionerror: expected values to be strictly deep-equal: + actual - expected { + a: <n>, - a: <n>, b: [ · [Context.<anonymous>@a.spec.js]"
+      ]
+    },
+    {
+      "run": "run1.json",
+      "name": "suite A › flaky: passes on retry",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "run1.json",
+      "name": "suite A › nested › TypeError",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · TypeError · code-error/code · typeerror: cannot read properties of null (reading 'x') · [Context.<anonymous>@a.spec.js]"
+      ]
+    },
+    {
+      "run": "run1.json",
+      "name": "suite A › passes",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "run1.json",
+      "name": "suite A › pending test",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "run1.json",
+      "name": "suite A › skipped via this.skip",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "run2.json",
+      "name": "suite A › fails with deepEqual diff",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · AssertionError · assertion/assertion · assertionerror: expected values to be strictly deep-equal: + actual - expected { + a: <n>, - a: <n>, b: [ · [Context.<anonymous>@a.spec.js]"
+      ]
+    },
+    {
+      "run": "run2.json",
+      "name": "suite A › flaky: passes on retry",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "run2.json",
+      "name": "suite A › nested › TypeError",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "failed",
+      "retries": 0,
+      "attempts": [
+        "failed · TypeError · code-error/code · typeerror: cannot read properties of null (reading 'x') · [Context.<anonymous>@a.spec.js]"
+      ]
+    },
+    {
+      "run": "run2.json",
+      "name": "suite A › passes",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "passed",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "run2.json",
+      "name": "suite A › pending test",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    },
+    {
+      "run": "run2.json",
+      "name": "suite A › skipped via this.skip",
+      "file": "test/a.spec.js",
+      "suite": "",
+      "status": "skipped",
+      "retries": 0,
+      "attempts": []
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c126856fc45e474",
+      "rank": 1,
+      "title": "TypeError: Cannot read properties of null (reading 'x')",
+      "template": "typeerror: cannot read properties of null (reading 'x')",
+      "errorType": "TypeError",
+      "category": "code-error/code",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 1,
+        "runs": 2,
+        "files": 1,
+        "share": 0.5,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "run1.json",
+      "lastRun": "run2.json",
+      "perRun": "1/1 1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "suite A › nested › TypeError"
+      ],
+      "examples": [
+        "suite A › nested › TypeError :: TypeError: Cannot read properties of null (reading 'x')"
+      ]
+    },
+    {
+      "id": "c1c654366d05abd",
+      "rank": 2,
+      "title": "AssertionError: Expected values to be strictly deep-equal:",
+      "template": "assertionerror: expected values to be strictly deep-equal: + actual - expected { + a: <n>, - a: <n>, b: [",
+      "errorType": "AssertionError",
+      "category": "assertion/assertion",
+      "reason": {
+        "kinds": [
+          "exact"
+        ],
+        "text": "Same message once numbers, ids, times, paths and other variable parts are masked."
+      },
+      "counts": {
+        "failedAttempts": 2,
+        "tests": 1,
+        "runs": 2,
+        "files": 1,
+        "share": 0.5,
+        "retryFlakeAttempts": 0
+      },
+      "firstRun": "run1.json",
+      "lastRun": "run2.json",
+      "perRun": "1/1 1/1",
+      "newInLatest": false,
+      "notInLatest": false,
+      "tests": [
+        "suite A › fails with deepEqual diff"
+      ],
+      "examples": [
+        "suite A › fails with deepEqual diff :: AssertionError: Expected values to be strictly deep-equal:"
+      ]
+    }
+  ],
+  "flaky": [],
+  "byFile": [
+    {
+      "file": "test/a.spec.js",
+      "failedAttempts": 4,
+      "tests": 2,
+      "clusterIds": [
+        "c126856fc45e474",
+        "c1c654366d05abd"
+      ]
+    }
+  ]
+}
