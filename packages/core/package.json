@@ -48,8 +48,11 @@
     "provenance": true
   },
   "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:perf": "vitest run --config vitest.perf.config.ts --silent=false"
+    "test:perf": "vitest run --config vitest.perf.config.ts --silent=false",
+    "test:dist": "vitest run --config vitest.dist.config.ts"
   }
 }
