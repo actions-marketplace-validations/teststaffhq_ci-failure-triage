@@ -2,7 +2,7 @@ import { THRESHOLDS } from "./limits";
 import { basename, toPosix } from "./util";
 
 /**
- * Stack frame parsers (V8, Java, Python, .NET, Go, Ruby) and the runner-frame filter (guide 11 §6.4 step 5).
+ * Stack frame parsers (V8, Java, Python, .NET, Go, Ruby) and the runner-frame filter.
  * Lines are already capped at LIMITS.maxLineChars; parsing is by string search, not by backtracking regexes.
  */
 
@@ -88,7 +88,7 @@ export function isTestFile(file: string): boolean {
   return TEST_FILE_PATTERNS.some((re) => re.test(b));
 }
 
-/** Any marker, as one expression: one scan of the frame instead of one per marker (the perf budget, guide 11 §6.9). */
+/** Any marker, as one expression: one scan of the frame instead of one per marker (the timing budget). */
 const RUNNER_FRAME_RE = new RegExp(RUNNER_FRAME_MARKERS.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"));
 
 export function isRunnerFrame(frame: Frame): boolean {

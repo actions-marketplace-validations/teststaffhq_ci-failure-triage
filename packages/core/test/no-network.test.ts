@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 /**
- * Spec §6.5 L1: the engine has no network, DOM or storage API, so no code path can send a report. This test fails if
+ * The engine has no network, DOM or storage API, so no code path can send a report. This test fails if
  * the engine's source names any of them. It also keeps out Node-only APIs (the engine runs in a classic Web Worker).
  */
 
@@ -49,7 +49,7 @@ function sources(dir: string): string[] {
   });
 }
 
-describe("no sending code (spec §6.5 L1)", () => {
+describe("no sending code", () => {
   const files = sources(SRC);
 
   it("finds the engine's source files", () => {

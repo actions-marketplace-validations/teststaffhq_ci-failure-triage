@@ -4,7 +4,7 @@ import type { Attempt, Category } from "./model";
 import { basename, capLines } from "./util";
 
 /**
- * Normalization of one failed attempt (guide 11 §6.4): clean → template (masks) → error type → category → frames.
+ * Normalization of one failed attempt: clean → template (masks) → error type → category → frames.
  * Every regular expression here is linear in practice: no nested quantifiers, and every input line is capped at
  * LIMITS.maxLineChars before a regex sees it (a test runs each mask on an adversarial 2,000-character line).
  */
@@ -65,7 +65,7 @@ const ROOT_LIKE =
 
 /**
  * Runs `f` only when `s` can match: each guard is a literal (or a digit) that every match of the mask contains, so a
- * string without it is returned unchanged either way. It saves a regex scan per mask and attempt (guide 11 §6.15).
+ * string without it is returned unchanged either way. It saves a regex scan per mask and attempt.
  */
 function when(guard: (s: string) => boolean, f: (s: string) => string): (s: string) => string {
   return (s) => (guard(s) ? f(s) : s);
@@ -173,7 +173,7 @@ export function template(lines: string[]): string {
 
 /**
  * The frame a single stack line holds (V8, Java, Python, .NET, Go, Ruby: frames.ts), or null. Every frame format names
- * a line number (":12", "line 12"), so a line without one is not parsed at all (the perf budget, guide 11 §6.9).
+ * a line number (":12", "line 12"), so a line without one is not parsed at all (the timing budget).
  */
 function frameOf(line: string): ReturnType<typeof parseFrames>[number] | null {
   if (!/:\d|\bline \d/.test(line)) return null;
@@ -188,7 +188,7 @@ function isOwnFrameLine(line: string): boolean {
 }
 
 /**
- * The lines an example shows (T2 G1: the call log and where it failed): the message's first non-empty lines, call log
+ * The lines an example shows (the call log and where it failed): the message's first non-empty lines, call log
  * and Playwright context included, up to LIMITS.maxEvidenceLines; then, when none of them is an own stack frame, the
  * first own frame of the stack. Each line is capped at LIMITS.maxLineChars.
  */
@@ -362,7 +362,7 @@ export const CATEGORY_RULES: CategoryRule[] = [
       /\bexpect\(|\bexpected\b|\bassert|\bto(be|equal|have|contain|match|throw)\w*\(|\bshould\b|\bbut (was|got|found)\b/.test(text),
   },
   {
-    // Owner, 2026-11-30: "Code error" (these were "other"). Last before "other": an assertion or a timeout that
+    // "Code error". Last before "other": an assertion or a timeout that
     // mentions a type wins.
     id: "code",
     category: "code-error",

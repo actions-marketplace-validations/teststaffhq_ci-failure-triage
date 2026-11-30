@@ -2,7 +2,7 @@ import { THRESHOLDS } from "./limits";
 import type { Cluster, FlakyTest, Run, Summary, SummaryFormat, TestResult } from "./model";
 
 /**
- * The summary-link numbers (spec §6.5 "What may leave"): integers and the format enum, nothing else. Never a test
+ * The numbers a summary link may carry: integers and the format enum, nothing else. Never a test
  * name, message, file or path. `summaryParams` is the exact query the page shows the visitor before the click.
  */
 

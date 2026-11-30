@@ -1,5 +1,5 @@
 /**
- * Caps and thresholds of the CI Failure Triage engine (guide 11 §6.5, §6.7). The tool page's method section (T4)
+ * Caps and thresholds of the CI Failure Triage engine. The tool page's method section
  * imports these, so the numbers on the page are the numbers the engine uses.
  */
 
@@ -33,7 +33,7 @@ export const LIMITS = {
   maxXmlElements: 2_000_000,
   /** Zip: entries read from one archive. */
   maxZipEntries: 1_000,
-  /** The tool page ends the worker after this long (T2). */
+  /** The tool page ends the worker after this long. */
   workerDeadlineMs: 60_000,
 } as const;
 

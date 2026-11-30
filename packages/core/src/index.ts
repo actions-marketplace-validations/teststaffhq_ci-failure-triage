@@ -11,7 +11,7 @@ import { hash } from "./util";
 import { readZip } from "./zip";
 
 /**
- * CI Failure Triage engine (guide 11 §6; spec §6.5). Pure TypeScript, zero runtime dependencies, no network, DOM or
+ * CI Failure Triage engine. Pure TypeScript, zero runtime dependencies, no network, DOM or
  * storage API: it runs in a classic Web Worker, in Node and on the main thread alike.
  *
  *   const result = await analyze([{ name, lastModified, data }], {}, onProgress);

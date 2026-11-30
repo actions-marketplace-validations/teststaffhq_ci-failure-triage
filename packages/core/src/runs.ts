@@ -6,7 +6,7 @@ import type { ParsedReport, ParsedTest } from "./parse/types";
 import { compareStrings, hash, testKey } from "./util";
 
 /**
- * Runs (guide 11 §6.3): Playwright shards of one run are merged, duplicate tests within a run become attempts of
+ * Runs: Playwright shards of one run are merged, duplicate tests within a run become attempts of
  * one test, and runs are ordered by the report's timestamp, else the file's lastModified, else the drop order.
  */
 

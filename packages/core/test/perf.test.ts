@@ -3,9 +3,8 @@ import { describe, expect, it } from "vitest";
 import { analyze } from "../src/index";
 
 /**
- * Guide 11 §6.9: a generated 10,000-test report within a fixed time (2 s in CI). The measured value is printed so
- * the guide's "As built" note can record it. It runs alone (`pnpm --filter @repo/triage test:perf`, its own CI step),
- * not in `pnpm test`: next to the other suites the wall clock measures contention (guide 11 §6.15).
+ * A generated 10,000-test report within a fixed time (2 s in CI). The measured value is printed. It runs alone
+ * (`pnpm test:perf`, its own CI step), not in `pnpm test`: next to other suites the wall clock measures contention.
  */
 
 const MESSAGES = [

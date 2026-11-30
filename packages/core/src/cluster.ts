@@ -4,7 +4,7 @@ import { CATEGORY_RULES, isGeneric } from "./normalize";
 import { compareStrings, hash } from "./util";
 
 /**
- * Clustering (guide 11 §6.5). The message template is the primary key, not the stack.
+ * Clustering. The message template is the primary key, not the stack.
  * - Tier A (exact): errorType + template. A generic template (fewer than THRESHOLDS.genericMinTokens words) is also
  *   split by file and never merges in tier B.
  * - Tier B (union-find over tier-A groups): same category and same length with ≥ positionalSimilarity of positions

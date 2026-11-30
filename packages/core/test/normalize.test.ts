@@ -135,7 +135,7 @@ describe("category rules (one case each, in order)", () => {
     ["anything", null, "timedOut", "t", "timeout"],
     ["Error: expect(locator).toHaveText(expected) failed\nTimeout: 5000ms", null, "failed", "t", "assertion"],
     ["expected: <3> but was: <2>", "org.opentest4j.AssertionFailedError", "failed", "t", "assertion"],
-    // Owner, 2026-11-30: code errors are their own category ("Code error"), across languages.
+    // Code errors are their own category ("Code error"), across languages.
     ["TypeError: Cannot read properties of undefined", "TypeError", "failed", "t", "code"],
     ["java.lang.NullPointerException", "java.lang.NullPointerException", "failed", "t", "code"],
     ["AttributeError: 'NoneType' object has no attribute 'id'", "AttributeError", "failed", "t", "code"],

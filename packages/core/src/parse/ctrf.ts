@@ -5,7 +5,7 @@ import { asArray, asNumber, asRecord, asString, capStack, cleanText, commitFrom,
 import { ParseError, type ParsedReport, type ParsedTest } from "./types";
 
 /**
- * CTRF JSON (guide 11 §6.2, schema v0.3.0), read leniently: older reporters omit `reportFormat` and `specVersion`,
+ * CTRF JSON (schema v0.3.0), read leniently: older reporters omit `reportFormat` and `specVersion`,
  * and some write `suite` as a "a > b" string instead of an array. `flaky: true`, or a passed test with failed
  * `retryAttempts`, is Flaky (retry); `pending` and `other` count as skipped.
  */

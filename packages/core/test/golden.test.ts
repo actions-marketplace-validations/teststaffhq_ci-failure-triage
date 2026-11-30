@@ -4,7 +4,7 @@ import { analyze, reorder } from "../src/index";
 import { fixture, SCENARIOS, view } from "./helpers";
 
 /**
- * Golden output per fixture scenario (guide 11 §6.9). A change in grouping, labels or counts shows up as a diff of
+ * Golden output per fixture scenario. A change in grouping, labels or counts shows up as a diff of
  * `test/__golden__/<scenario>.json`; review it, then update with `vitest run -u`.
  */
 describe("golden outputs", () => {

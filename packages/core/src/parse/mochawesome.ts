@@ -5,7 +5,7 @@ import { asArray, asNumber, asRecord, asString, capStack, cleanText, makeRelativ
 import { ParseError, type ParsedReport, type ParsedTest } from "./types";
 
 /**
- * Mochawesome JSON (guide 11 §6.2, verified with 8.1.1): `results[]` are root suites (title "", `file`) whose
+ * Mochawesome JSON (verified with 8.1.1): `results[]` are root suites (title "", `file`) whose
  * `suites[]` hold tests and nested suites. Only the final attempt is kept, so retry flakes are invisible.
  * `mochawesome-merge` concatenates `results[]` and does not sum every count: tests are counted, `stats` is not.
  */

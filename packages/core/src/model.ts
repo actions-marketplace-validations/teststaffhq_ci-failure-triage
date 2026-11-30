@@ -1,5 +1,5 @@
 /**
- * The engine's data model (guide 11 §6.1). The per-test part follows the portal's ingest contract (guide 08 §4.1):
+ * The engine's data model. The per-test part follows the TestStaff portal's test-run ingest contract:
  * `name` is `[project] describe › title`, `file` is relative, `status` is passed | failed | flaky | skipped.
  */
 
@@ -235,7 +235,7 @@ export interface FileGroup {
   clusterIds: string[];
 }
 
-/** The summary-link numbers (spec §6.5 "What may leave"): integers and the format, nothing else. */
+/** The numbers a summary link may carry: integers and the format, nothing else. */
 export interface Summary {
   runs: number;
   tests: number;

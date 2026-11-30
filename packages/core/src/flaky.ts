@@ -3,7 +3,7 @@ import type { FlakyLabel, FlakyTest, Run, ShapeHint, Status, TestResult } from "
 import { compareStrings } from "./util";
 
 /**
- * Flaky and intermittent tests (guide 11 §6.6; the portal's definitions, guide 08 §4.5, adapted to reports that
+ * Flaky and intermittent tests (TestStaff portal definitions, adapted to reports that
  * often carry no commit).
  * - Flaky (retry): failed, then passed on a retry within one run.
  * - Flaky (same commit): failed in one run and passed in another run of the same commit (both carry one).

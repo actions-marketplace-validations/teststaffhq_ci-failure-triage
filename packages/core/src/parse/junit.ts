@@ -6,7 +6,7 @@ import { asNumber, capStack, cleanText, commitFrom, makeRelativizer, parseTime }
 import { ParseError, type ParsedReport, type ParsedTest } from "./types";
 
 /**
- * JUnit XML (guide 11 §6.2): nested suites; `failure` and `error` both mean failed. Covers Playwright's JUnit (one
+ * JUnit XML: nested suites; `failure` and `error` both mean failed. Covers Playwright's JUnit (one
  * body with every attempt, split on the `Retry #n` divider; flakes invisible), Surefire reruns (`flaky*` = passed on
  * a rerun, `rerun*` = later failed runs), and runners that write one testcase per attempt (merged in runs.ts).
  */

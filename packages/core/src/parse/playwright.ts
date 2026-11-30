@@ -5,7 +5,7 @@ import { asArray, asNumber, asRecord, asString, capStack, cleanText, commitFrom,
 import { ParseError, type ParsedReport, type ParsedTest } from "./types";
 
 /**
- * Playwright's JSON reporter (guide 11 §6.2, verified with 1.65.0): suites (file → describe…) → specs → tests (one
+ * Playwright's JSON reporter (verified with 1.65.0): suites (file → describe…) → specs → tests (one
  * per project) → results (one per attempt). ANSI codes are in messages even with FORCE_COLOR=0: cleanText strips
  * them. Attachments, stdout and stderr are never read.
  */

@@ -9,7 +9,7 @@ import { asRecord } from "./util";
 import { parseXml, XmlError } from "./xml";
 
 /**
- * Format detection by content, never by extension (guide 11 §6.2): the first non-space character `<` means XML,
+ * Format detection by content, never by extension: the first non-space character `<` means XML,
  * `{` (or `[`) means JSON, and the shape decides. An unknown shape gets a precise message, never a guess.
  */
 

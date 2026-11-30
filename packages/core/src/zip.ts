@@ -2,7 +2,7 @@ import { LIMITS } from "./limits";
 import type { IssueCode } from "./model";
 
 /**
- * A dependency-free zip reader (owner, 2026-11-30): the central directory is read by hand and entries are inflated
+ * A dependency-free zip reader: the central directory is read by hand and entries are inflated
  * with the platform's `DecompressionStream("deflate-raw")`; stored entries are taken as they are. Only `.json` and
  * `.xml` entries are opened. The caps apply to the uncompressed sizes in the directory before inflating, and again
  * while inflating (a directory can lie). No ZIP64, encryption or nested archives in v1: each gets its own issue.

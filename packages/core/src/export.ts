@@ -2,8 +2,8 @@ import type { Category, Cluster, FlakyLabel, Result, Status } from "./model";
 import { ruleLabel } from "./normalize";
 
 /**
- * Exports (guide 11 §6.8): issue-ready Markdown, the engine's JSON (per-test part in the ingest `tests[]` shape) and
- * a redacted prompt (templates and counts only). The attribution line is on by default (owner, 2026-11-30).
+ * Exports: issue-ready Markdown, the engine's JSON (per-test part in the ingest `tests[]` shape) and
+ * a redacted prompt (templates and counts only). The attribution line is on by default.
  */
 
 export const ATTRIBUTION = "Triaged with TestStaff CI Failure Triage · https://teststaff.com/tools/ci-failure-triage";
@@ -139,7 +139,7 @@ export function exportMarkdown(result: Result, options: MarkdownOptions = {}): s
   return out.join("\n");
 }
 
-/** The ingest `tests[]` shape (guide 08 §4.1). */
+/** The ingest `tests[]` shape. */
 export interface IngestTest {
   name: string;
   file: string;
