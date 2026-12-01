@@ -22,7 +22,9 @@ interface Group {
   members: LoadedReport[];
 }
 
-function shardGroups(loaded: LoadedReport[]): Group[] {
+function shardGroups(loaded: LoadedReport[], mode: "auto" | "single"): Group[] {
+  // One CI job is one run: every report it wrote (one XML per class or project, one JSON per shard) in one group.
+  if (mode === "single") return loaded.length ? [{ members: [...loaded] }] : [];
   const groups: Group[] = [];
   const sharded = loaded
     .filter((l) => l.report.format === "playwright-json" && l.report.shard && l.report.startedAt !== null)
@@ -93,12 +95,15 @@ function notice(code: NoticeCode, detail?: string): Notice {
   return { code, message: noticeMessage(code, detail) };
 }
 
-export function buildRuns(loaded: LoadedReport[]): { runs: Run[]; tests: TestResult[]; issues: FileIssue[] } {
+export function buildRuns(loaded: LoadedReport[], mode: "auto" | "single" = "auto"): { runs: Run[]; tests: TestResult[]; issues: FileIssue[] } {
   const issues: FileIssue[] = [];
   const drafts: { run: Run; tests: TestResult[]; dropIndex: number }[] = [];
 
-  for (const group of shardGroups(loaded)) {
-    const members = [...group.members].sort((a, b) => (a.report.shard?.current ?? 0) - (b.report.shard?.current ?? 0) || compareStrings(a.file, b.file));
+  for (const group of shardGroups(loaded, mode)) {
+    const byShard = (a: LoadedReport, b: LoadedReport) => (a.report.shard?.current ?? 0) - (b.report.shard?.current ?? 0) || compareStrings(a.file, b.file);
+    // One CI job's reports in the order they were written, so a re-run's later pass is a test's last word.
+    const time = (l: LoadedReport) => l.report.startedAt ?? l.fileTime ?? Number.MAX_SAFE_INTEGER;
+    const members = [...group.members].sort(mode === "single" ? (a, b) => time(a) - time(b) || byShard(a, b) : byShard);
     const id = "r" + hash(members.map((m) => m.contentHash).sort().join("|"));
     const format: Format = members[0]!.report.format;
     const starts = members.map((m) => m.report.startedAt).filter((t): t is number => t !== null);
