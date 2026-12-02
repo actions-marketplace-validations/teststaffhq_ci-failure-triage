@@ -1,4 +1,4 @@
-// ci-failure-triage action 1.2.0 · Apache-2.0 · https://github.com/teststaffhq/ci-failure-triage
+// ci-failure-triage action 1.2.1 · Apache-2.0 · https://github.com/teststaffhq/ci-failure-triage
 import { createRequire as __ctCreateRequire } from "node:module";
 const require = __ctCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -106204,8 +106204,10 @@ var LABEL_NAMES = {
   "same-commit": "Flaky (same commit)",
   intermittent: "Intermittent"
 };
+var ZWSP = String.fromCharCode(8203);
+var CONTROL = /[\u0000-\u001f\u007f]/g;
 function escapeMarkdown(text) {
-  return text.replace(/[\\`*_{}[\]()#+!|<>~]/g, (c) => `\\${c}`).replace(/\n/g, " ");
+  return text.replace(CONTROL, " ").replace(/[\\`*_{}[\]()#+!|<>~&]/g, (c) => `\\${c}`).replace(/:\/\//g, `${ZWSP}://`).replace(/(www)\./gi, `$1${ZWSP}.`).replace(/@(?=[A-Za-z0-9])/g, `@${ZWSP}`);
 }
 function longestRun(text, ch) {
   let best = 0;
@@ -106219,7 +106221,6 @@ function longestRun(text, ch) {
 var MAX_TICKS = 40;
 var LONG_TICKS = new RegExp(`\`{${MAX_TICKS + 1},}`, "g");
 var TICK_CHUNKS = new RegExp(`\`{1,${MAX_TICKS}}`, "g");
-var ZWSP = String.fromCharCode(8203);
 function shortTicks(text) {
   return text.replace(LONG_TICKS, (run2) => run2.match(TICK_CHUNKS).join(ZWSP));
 }
@@ -106245,6 +106246,9 @@ function counts(c, totalRuns) {
   if (c.retryFlakeAttempts) s += ` \xB7 ${plural(c.retryFlakeAttempts, "retry flake")}`;
   return s;
 }
+function inline(text) {
+  return text ? codeSpan(text.replace(CONTROL, " ")) : "(empty)";
+}
 function exportMarkdown(result, options = {}) {
   const { attribution = true, maxGroups = 10 } = options;
   const s = result.summary;
@@ -106268,15 +106272,15 @@ function exportMarkdown(result, options = {}) {
   if (runFindings.length) {
     out.push("## Runs that reported errors outside tests", "");
     for (const r of runFindings) {
-      out.push(`- ${escapeMarkdown(r.label)}${r.didNotStart ? " (did not start)" : ""}`);
-      for (const e of r.runErrors) out.push(`  - ${codeSpan(e.firstLine)}`);
+      out.push(`- ${inline(r.label)}${r.didNotStart ? " (did not start)" : ""}`);
+      for (const e of r.runErrors) out.push(`  - ${inline(e.firstLine)}`);
     }
     out.push("");
   }
   if (result.clusters.length) {
     out.push("## Failure groups", "");
     for (const c of result.clusters.slice(0, maxGroups)) {
-      out.push(`### ${c.rank}. ${escapeMarkdown(c.title)}`, "");
+      out.push(`### ${c.rank}. ${inline(c.title)}`, "");
       out.push(`- Pattern: ${codeSpan(c.display)}`);
       out.push(`- Category: ${CATEGORY_NAMES[c.category]} (${ruleLabel(c.rule)})`);
       out.push(`- Why grouped: ${escapeMarkdown(c.reason.text)}`);
@@ -106285,7 +106289,7 @@ function exportMarkdown(result, options = {}) {
       else if (c.notInLatest) out.push("- Not in the latest run");
       const ex = c.examples[0];
       if (ex) {
-        out.push(`- Example: ${escapeMarkdown(ex.testName)}${ex.file ? ` (${codeSpan(ex.file)})` : ""}`, "");
+        out.push(`- Example: ${inline(ex.testName)}${ex.file ? ` (${inline(ex.file)})` : ""}`, "");
         out.push(codeBlock(ex.message), "");
       } else out.push("");
     }
@@ -106294,7 +106298,7 @@ function exportMarkdown(result, options = {}) {
   if (result.flaky.length) {
     out.push("## Flaky and intermittent tests", "");
     for (const f of result.flaky) {
-      out.push(`- **${escapeMarkdown(f.name)}**${f.file ? ` (${codeSpan(f.file)})` : ""}: ${LABEL_NAMES[f.primary]}, ${escapeMarkdown(f.text)}`);
+      out.push(`- **${inline(f.name)}**${f.file ? ` (${inline(f.file)})` : ""}: ${LABEL_NAMES[f.primary]}, ${escapeMarkdown(f.text)}`);
     }
     out.push("");
   }
@@ -106730,7 +106734,7 @@ function ingestBody(result, meta = {}) {
 }
 
 // ../packages/core/src/index.ts
-var ENGINE_VERSION = "1.3.0";
+var ENGINE_VERSION = "1.3.1";
 function stripBom(text) {
   return text.charCodeAt(0) === 65279 ? text.slice(1) : text;
 }
@@ -107664,7 +107668,7 @@ function readActionInputs(get) {
 }
 
 // src/main.ts
-var ACTION_VERSION = "1.2.0";
+var ACTION_VERSION = "1.2.1";
 var HISTORY_DIR = ".ci-failure-triage";
 var SUMMARY_MAX_BYTES = 1e6;
 var SUMMARY_TOP_CHARS = 3e5;
