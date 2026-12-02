@@ -68,6 +68,8 @@ message cannot render as a link, an image or an @mention.
 | `fail-on` | `never` | `failures` (a test failed or the run did not start) or `new-groups`. By default the step never fails your build |
 | `attribution` | `true` | `false` drops the "Triaged with TestStaff CI Failure Triage" line |
 | `github-token` | `${{ github.token }}` | A token that may comment on pull requests: the job's token, a GitHub App's or a personal one. The Action edits only its own comment (the bot's, or the personal token's user's) |
+| `teststaff-api-key` | (empty) | TestStaff clients only: `${{ secrets.TESTSTAFF_API_KEY }}`, the key from your portal. Sends the run to your portal's Test Runs page (below). Empty: nothing is sent |
+| `teststaff-url` | `https://teststaff.com` | Where that post goes (https; checked only when a key is set) |
 
 Outputs: `failed-tests`, `groups`, `new-groups` (empty without comparable history), `flaky-tests`, and `report-json`,
 the path of a file with the full analysis as JSON.
@@ -88,10 +90,21 @@ on Windows runners keep a history of their own (GitHub's cache keeps Windows ent
 `cancel-in-progress`): two runs of the same suite on one pull request at the same moment can each post a comment, and
 only the older one is kept up to date afterwards.
 
-**What it sends, and where.** The reports are read on the runner. The Action's only requests go to GitHub: the
-comment (with the job's token, to `GITHUB_API_URL`) and the Actions cache (through GitHub's toolkit, `@actions/cache`).
-No telemetry, no TestStaff server, no AI model. [`action/src`](action/src) is the whole Action; `github.ts` is the only
-module that calls `fetch`, and a test fails if another one names a network API.
+**What it sends, and where.** The reports are read on the runner. Without `teststaff-api-key`, the Action's only
+requests go to GitHub: the comment (with the job's token, to `GITHUB_API_URL`) and the Actions cache (through GitHub's
+toolkit, `@actions/cache`). No telemetry, no TestStaff server, no AI model. [`action/src`](action/src) is the Action's own code (bundled with the
+engine and the CLI's input, text and [`post.ts`](packages/cli/src/post.ts) modules); `github.ts` (the comment) and
+`post.ts` (the portal post) are the only modules that send requests, through the `fetch` that `index.ts` hands them,
+and tests fail if another one names a network API.
+
+**Posting to your TestStaff portal (TestStaff clients, optional).** With `teststaff-api-key` set, the Action also sends
+the run to `<teststaff-url>/api/ingest/test-runs`: the counts, duration, commit (the pull request's head), the link to
+the workflow run, and each test's name, file, status, retries and duration. **Never failure messages, stacks, groups
+or the report.** Over 2,000 tests or 250 KB, the counts go alone (use one suite per shard to keep each test's result).
+Pass the key as a secret: it goes in the Authorization header to that address only (https; http only for
+`localhost`; no redirects followed), the Action masks it in the log, and never prints it.
+A failed post (a refused key, TestStaff down) is a warning in the log: it never fails the step, and the comment's
+footer then says nothing was sent.
 
 **Pull requests from forks.** GitHub gives a fork's pull request a read-only token, so the Action cannot comment: the
 report is in the job summary and the log says why. Do **not** switch the workflow to `pull_request_target` to get a
